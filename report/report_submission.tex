@@ -39,7 +39,7 @@
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{4pt}
+\setlength{\abovecaptionskip}{7pt}
 \setlength{\belowcaptionskip}{2pt}
 \setlength{\droptitle}{-3em}
 \pretitle{\begin{center}\Large\bfseries}
@@ -263,8 +263,6 @@ and ran controlled experiments on category rarity and label noise.
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Datasets used in this project.}
-\label{tab:datasets}
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}lrlll@{}}
 \toprule
@@ -275,6 +273,8 @@ Amazon Employee Access & 32,769 & 20,972 / 5,243 / 6,554  & 9 ID columns        
 Synthetic              & 20,000 & 10,000 / 5,000 / 5,000  & 1 signal, 1 nuisance column       & $\approx$ 0.43 \\
 \bottomrule
 \end{tabular}
+\caption{Datasets used in this project.}
+\label{tab:datasets}
 \end{table}
 
 \begin{enumerate}
@@ -382,8 +382,6 @@ against what the runs produced.~\apx{app:scorecard}
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Adult test results for the three main encoders and the CatBoost system reference.}
-\label{tab:adult}
 \setlength{\tabcolsep}{10pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -396,6 +394,8 @@ Ordered TE + HGB                     & 0.9257 & 0.2801 \\
 CatBoost (Ordered, system reference) & 0.9293 & 0.2733 \\
 \bottomrule
 \end{tabular}
+\caption{Adult test results for the three main encoders and the CatBoost system reference.}
+\label{tab:adult}
 \end{table}
 
 The three encoders were within 0.001 AUC of each other. Greedy encoding
@@ -633,8 +633,6 @@ becomes $+1267\%$ on Adult (Table~\ref{tab:adultvar}).
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Software used, by task. Versions are those recorded in the run manifests.}
-\label{tab:stack}
 \setlength{\tabcolsep}{8pt}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.6cm}@{}}
 \toprule
@@ -651,11 +649,18 @@ Figures & matplotlib 3.11.2, seaborn 0.13.2 \\
 Correctness tests & pytest 9.2.0 \\
 \bottomrule
 \end{tabular}
+\caption{Software used, by task. Versions are those recorded in the run manifests.}
+\label{tab:stack}
 \end{table}
 
 % ===========================================================================
 \section{Replication scorecard}
 \label{app:scorecard}
+
+Every quantitative claim in the paper that this project could check, against what the runs
+produced. Percentages are changes relative to ordered target statistics unless stated
+otherwise; where two figures are given, the first is log loss and the second zero-one loss.
+Adult unless a row says Amazon.
 
 {\scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -696,11 +701,6 @@ More permutations help slightly & $-$0.19\% ($s = 3$) & four permutations averag
 
 \vspace{0.4em}
 
-Every quantitative claim in the paper that this project could check, against what the runs
-produced. Percentages are changes relative to ordered target statistics unless stated
-otherwise; where two figures are given, the first is log loss and the second zero-one loss.
-Adult unless a row says Amazon.
-
 \textbf{Setup differences behind the discrepancies.} Four differences account for most of the
 rows that did not reproduce. The paper tuned its hyperparameters and used a 4/5--1/5 split,
 while I did no tuning and used the official Adult test file with an 80/20 train/validation
@@ -720,11 +720,13 @@ The standard deviation is reported as a description of spread, not as a confiden
 \subsection{Target-statistic variants on Adult}
 \label{app:adult-results}
 
+Same \texttt{HistGradientBoostingClassifier} for every row, 300 fixed iterations. The last
+column is the number of training rows available to fit the model, which is where holdout
+loses ground.
+
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{Adult: all six target-statistic variants at both priors.}
-\label{tab:adultvar}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -746,11 +748,9 @@ base rate & ordered & 0.9258 $\pm$ 0.0008 & 0.2799 $\pm$ 0.0016 & 0.1291 & 0.966
 base rate & ordered $\times$4 & 0.9254 $\pm$ 0.0013 & 0.2807 $\pm$ 0.0031 & 0.1296 & 0.9670 & 26,048 \\
 \bottomrule
 \end{tabular}
+\caption{Adult: all six target-statistic variants at both priors.}
+\label{tab:adultvar}
 \end{table}
-
-Same \texttt{HistGradientBoostingClassifier} for every row, 300 fixed iterations. The last
-column is the number of training rows available to fit the model, which is where holdout
-loses ground.
 
 Two things to read off this table. Leave-one-out reaches a perfect training AUC of 1.0000
 and a test AUC below chance, which is the signature of the mechanism in~\apx{app:loo-example}. And changing
@@ -763,8 +763,6 @@ the number of rows behind each level.
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{Amazon Employee Access: all six target-statistic variants at both priors.}
-\label{tab:amazonvar}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}llrrrrr@{}}
@@ -786,6 +784,8 @@ base rate & ordered & 0.8384 $\pm$ 0.0019 & 0.1703 $\pm$ 0.0032 & 0.0547 & 0.983
 base rate & ordered $\times$4 & 0.8451 $\pm$ 0.0038 & 0.1734 $\pm$ 0.0007 & 0.0566 & 0.9910 & 20,972 \\
 \bottomrule
 \end{tabular}
+\caption{Amazon Employee Access: all six target-statistic variants at both priors.}
+\label{tab:amazonvar}
 \end{table}
 
 This is where the prior matters. Moving $p$ from 0.5 to the base rate of 0.942 gains
@@ -797,11 +797,12 @@ against a test AUC of 0.8263 is the leak showing on real data.
 \subsection{Paper Table 4 analogue, all settings}
 \label{app:table4-comparison}
 
+Change in log loss / zero-one loss relative to ordered target statistics, as the mean of
+per-seed ratios. Positive means worse than ordered.
+
 \begin{table}[htbp]
 \centering
 \scriptsize
-\caption{Every target-statistic variant against ordered encoding, at both priors.}
-\label{tab:table4}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}llccccc@{}}
@@ -826,10 +827,9 @@ Null check & 0.5 & +189.8 / $-$0.0 & +2.3 / $-$0.1 & $-$0.4 / $-$0.7 & $-$0.6 / 
 Null check & base rate & +189.2 / $-$0.2 & +2.2 / $-$0.8 & $-$0.5 / $-$1.5 & $-$0.6 / $-$0.3 & +1.5 / +0.2 \\
 \bottomrule
 \end{tabular}
+\caption{Every target-statistic variant against ordered encoding, at both priors.}
+\label{tab:table4}
 \end{table}
-
-Change in log loss / zero-one loss relative to ordered target statistics, as the mean of
-per-seed ratios. Positive means worse than ordered.
 
 For comparison, the paper reports on Adult: greedy $+1.1 / +0.8$, holdout $+2.1 / +2.0$,
 leave-one-out $+5.5 / +3.7$; and on Amazon: greedy $+40 / +32$, holdout $+8.3 / +8.3$,
@@ -840,12 +840,14 @@ in log loss, and in nine of them it is slightly better.
 \subsection{Plain versus Ordered boosting, every configuration}
 \label{app:plain-ordered}
 
+Relative change of Plain against Ordered. Positive means Ordered is better. ``ctr1'' sets
+\texttt{max\_ctr\_complexity} to 1, disabling feature combinations; ``early'' uses
+validation-selected stopping and ``fixed'' a 500-iteration budget.
+
 {\scriptsize
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{longtable}{@{}lllcrrr@{}}
-\caption{Plain versus Ordered boosting across all eight settings, with per-seed values.}
-\label{tab:pvofull} \\
 \toprule
 Setting & CTR & Stopping & $\Delta$ log loss \% per seed & Mean & Mean $\Delta$ 0--1 \% & Time O/P \\
 \midrule
@@ -858,6 +860,8 @@ Setting & CTR & Stopping & $\Delta$ log loss \% per seed & Mean & Mean $\Delta$ 
 \multicolumn{7}{r@{}}{\footnotesize\emph{continued on the next page}} \\
 \endfoot
 \bottomrule
+\caption{Plain versus Ordered boosting across all eight settings, with per-seed values.}
+\label{tab:pvofull} \\
 \endlastfoot
 Adult & default & early & +1.3 / +1.8 / +0.8 & +1.30 & +0.98 & 2.96$\times$ \\
 Adult & default & fixed & +1.4 / +1.7 / +0.4 & +1.15 & +0.90 & 2.06$\times$ \\
@@ -903,10 +907,6 @@ Null check & ctr1 & fixed & +1.1 / +1.3 / +1.5 & +1.31 & +1.34 & 1.34$\times$ \\
 
 \vspace{0.4em}
 
-Relative change of Plain against Ordered. Positive means Ordered is better. ``ctr1'' sets
-\texttt{max\_ctr\_complexity} to 1, disabling feature combinations; ``early'' uses
-validation-selected stopping and ``fixed'' a 500-iteration budget.
-
 The Adult block is positive in all twelve per-seed entries and the Amazon block negative in
 all twelve, which is the claim made in Section~6.3. The per-seed spread is wider than the
 configuration means quoted there: individual Adult seeds range from $+0.4$ to $+1.8$, and
@@ -931,11 +931,11 @@ the six synthetic settings are not in the paper and have no diamond.
 \subsection{Rarity subgroups on Amazon}
 \label{app:rarity}
 
+Test AUC by how often each row's \texttt{RESOURCE} level appeared in training.
+
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Amazon test AUC by \texttt{RESOURCE} training frequency; base-rate prior.}
-\label{tab:rarity}
 \setlength{\tabcolsep}{9pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -948,9 +948,9 @@ Ordered + HGB & 0.8218 & 0.8628 & 0.8183 \\
 Greedy + HGB & 0.8237 & 0.8407 & 0.8332 \\
 \bottomrule
 \end{tabular}
+\caption{Amazon test AUC by \texttt{RESOURCE} training frequency; base-rate prior.}
+\label{tab:rarity}
 \end{table}
-
-Test AUC by how often each row's \texttt{RESOURCE} level appeared in training.
 
 One caveat worth stating plainly: by AUC, rare rows are not harder than frequent ones here,
 unlike on synthetic data. Grouping uses one column, while the other eight columns and
@@ -1046,8 +1046,6 @@ exact library versions that produced them.
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Hyperparameters, frozen before any test-set evaluation.}
-\label{tab:config}
 \setlength{\tabcolsep}{6pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{12.3cm}@{}}
 \toprule
@@ -1069,6 +1067,8 @@ unseen fraction $\in \{0, 0.1, 0.3, 0.5\}$ \\
 Null check & 8,000 levels, uniform ($s = 0$), labels independent of all features \\
 \bottomrule
 \end{tabular}
+\caption{Hyperparameters, frozen before any test-set evaluation.}
+\label{tab:config}
 \end{table}
 
 \subsection{Label-noise audit}
@@ -1088,8 +1088,6 @@ than independent. All four runs report \texttt{label audit: passed}.
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Run time and memory. Apple M5, 10 logical CPUs, 16 GB RAM, no GPU.}
-\label{tab:cost}
 \setlength{\tabcolsep}{9pt}
 \begin{tabular}{@{}llrr@{}}
 \toprule
@@ -1103,6 +1101,8 @@ Encoder variants & Amazon & 0.7 min & 203 MB \\
 \multicolumn{2}{l}{Whole final suite} & $\approx$20 min & $<$ 0.7 GB \\
 \bottomrule
 \end{tabular}
+\caption{Run time and memory. Apple M5, 10 logical CPUs, 16 GB RAM, no GPU.}
+\label{tab:cost}
 \end{table}
 
 The test suite is 52 tests, passing in 1.37 s. It covers the properties the encoders are
