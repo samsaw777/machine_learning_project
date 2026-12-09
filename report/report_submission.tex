@@ -41,13 +41,14 @@
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{7pt}
 \setlength{\belowcaptionskip}{2pt}
-\setlength{\droptitle}{-3em}
-\pretitle{\begin{center}\Large\bfseries}
-\posttitle{\par\end{center}\vspace{-1.2em}}
-\preauthor{\begin{center}\normalsize}
-\postauthor{\par\end{center}\vspace{-1.4em}}
-\predate{\begin{center}\normalsize}
-\postdate{\par\end{center}\vspace{-1.5em}}
+% Title block: flush left, large bold title over a grey one-line byline.
+\setlength{\droptitle}{-3.2em}
+\pretitle{\begin{flushleft}\LARGE\bfseries}
+\posttitle{\par\end{flushleft}\vspace{-0.9em}}
+\preauthor{\begin{flushleft}\fontsize{10.5}{13.2}\selectfont\color{black!58}}
+\postauthor{\par\end{flushleft}\vspace{-0.6em}}
+\predate{}
+\postdate{}
 
 % Table defaults: a little more air between rows, flush-left captions width.
 \renewcommand{\arraystretch}{1.15}
@@ -57,8 +58,10 @@
 \newcommand{\xmark}{\ding{55}}
 
 \title{Target Encoding and Ordered Boosting: A Replication and Extension of CatBoost}
-\author{Sameep Sawant}
-\date{CS6140 Machine Learning \textperiodcentered{} December 2026}
+\author{Sameep Sawant \textbar{} CS6140 Machine Learning \textbar{} December 2026 \textbar{}
+Reference paper: Prokhorenkova et al.,
+\emph{CatBoost: Unbiased Boosting with Categorical Features} (NeurIPS 2018)}
+\date{}
 
 \begin{document}
 \fontsize{10.5}{12.6}\selectfont
