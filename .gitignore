@@ -15,6 +15,7 @@ data/
 
 # Documents and notes: README.md is the only prose file in this repo.
 *.pdf
+!report/CatBoost_Final_Project_Report.pdf
 *.md
 !README.md
 *.txt
