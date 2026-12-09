@@ -1,0 +1,597 @@
+[
+  {
+    "scenario": "null_check",
+    "param": "null_check",
+    "value": 0,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.002352416981011629,
+      "encode_transform_s": {
+        "train_infer": 0.001053291984135285,
+        "val": 0.0004854590224567801,
+        "test": 0.0004041659994982183
+      },
+      "model_fit_s": 0.09274087499943562,
+      "predict_s": {
+        "train_infer": 0.0010813749977387488,
+        "val": 0.0004921660001855344,
+        "test": 0.0005883339908905327
+      }
+    }
+  },
+  {
+    "scenario": "null_check",
+    "param": "null_check",
+    "value": 0,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.00873175001470372,
+      "encode_transform_s": {
+        "train_infer": 0.0008062080014497042,
+        "val": 0.000397083000279963,
+        "test": 0.0003856249968521297
+      },
+      "model_fit_s": 0.0818596669996623,
+      "predict_s": {
+        "train_infer": 0.0007437500171363354,
+        "val": 0.0005944579897914082,
+        "test": 0.0007557079952675849
+      }
+    }
+  },
+  {
+    "scenario": "null_check",
+    "param": "null_check",
+    "value": 0,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0026792080025188625,
+      "encode_transform_s": {
+        "train_infer": 0.0011522500135470182,
+        "val": 0.0003980830078944564,
+        "test": 0.0003820830024778843
+      },
+      "model_fit_s": 0.08276195797952823,
+      "predict_s": {
+        "train_infer": 0.0007507909904234111,
+        "val": 0.0005714169819839299,
+        "test": 0.001282749988604337
+      }
+    }
+  },
+  {
+    "scenario": "null_check",
+    "param": "null_check",
+    "value": 0,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 2,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.07290187501348555,
+      "predict_s": {
+        "train_infer": 0.001007374987239018,
+        "val": 0.0005451250181067735,
+        "test": 0.0005154579994268715
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 50,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0019414580019656569,
+      "encode_transform_s": {
+        "train_infer": 0.0010492090077605098,
+        "val": 0.0010018330067396164,
+        "test": 0.00046195799950510263
+      },
+      "model_fit_s": 0.07831583297229372,
+      "predict_s": {
+        "train_infer": 0.000975791976088658,
+        "val": 0.0005812500021420419,
+        "test": 0.000546541006769985
+      }
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 50,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.009140084002865478,
+      "encode_transform_s": {
+        "train_infer": 0.001269000000320375,
+        "val": 0.0009199169871862978,
+        "test": 0.0004166669968981296
+      },
+      "model_fit_s": 0.11909787499462254,
+      "predict_s": {
+        "train_infer": 0.0014993750082794577,
+        "val": 0.00056245899759233,
+        "test": 0.0005394999752752483
+      }
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 50,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0023952500196173787,
+      "encode_transform_s": {
+        "train_infer": 0.0008536670065950602,
+        "val": 0.0004362909821793437,
+        "test": 0.00046695800847373903
+      },
+      "model_fit_s": 0.09264262500801124,
+      "predict_s": {
+        "train_infer": 0.0007191660115495324,
+        "val": 0.0006690000009257346,
+        "test": 0.0010480830096639693
+      }
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 50,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.028324375016381964,
+      "predict_s": {
+        "train_infer": 0.0018015840032603592,
+        "val": 0.0008426670101471245,
+        "test": 0.0006005839968565851
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 2000,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0022422080219257623,
+      "encode_transform_s": {
+        "train_infer": 0.0016430830000899732,
+        "val": 0.000471249979455024,
+        "test": 0.0009855410025920719
+      },
+      "model_fit_s": 0.07942791699315421,
+      "predict_s": {
+        "train_infer": 0.000643582985503599,
+        "val": 0.0005479159881360829,
+        "test": 0.0007422079797834158
+      }
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 2000,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.00811716599855572,
+      "encode_transform_s": {
+        "train_infer": 0.001800750003894791,
+        "val": 0.0010550409788265824,
+        "test": 0.000620749982772395
+      },
+      "model_fit_s": 0.31048266700236127,
+      "predict_s": {
+        "train_infer": 0.0023527080193161964,
+        "val": 0.0021523339964915067,
+        "test": 0.001704041991615668
+      }
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 2000,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.002764625009149313,
+      "encode_transform_s": {
+        "train_infer": 0.001751208008499816,
+        "val": 0.0005046250007580966,
+        "test": 0.00047129197628237307
+      },
+      "model_fit_s": 0.19526583299739286,
+      "predict_s": {
+        "train_infer": 0.000778957997681573,
+        "val": 0.0005850419984199107,
+        "test": 0.0006117919983807951
+      }
+    }
+  },
+  {
+    "scenario": "rarity",
+    "param": "n_levels",
+    "value": 2000,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.03430129200569354,
+      "predict_s": {
+        "train_infer": 0.0011370829888619483,
+        "val": 0.0006738750089425594,
+        "test": 0.0006460000004153699
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.0,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0023962499981280416,
+      "encode_transform_s": {
+        "train_infer": 0.001597750000655651,
+        "val": 0.0005224170163273811,
+        "test": 0.000983125006314367
+      },
+      "model_fit_s": 0.11959654200472869,
+      "predict_s": {
+        "train_infer": 0.0006934579869266599,
+        "val": 0.0020494170021265745,
+        "test": 0.001436999998986721
+      }
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.0,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.008975582983111963,
+      "encode_transform_s": {
+        "train_infer": 0.0016574579931329936,
+        "val": 0.0005486660229507834,
+        "test": 0.0008725840016268194
+      },
+      "model_fit_s": 0.09448766702553257,
+      "predict_s": {
+        "train_infer": 0.0007412080012727529,
+        "val": 0.0007099579961504787,
+        "test": 0.0007951250008773059
+      }
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.0,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.002970125002320856,
+      "encode_transform_s": {
+        "train_infer": 0.0009870000067166984,
+        "val": 0.0005051250045653433,
+        "test": 0.0009808339818846434
+      },
+      "model_fit_s": 0.0983721670054365,
+      "predict_s": {
+        "train_infer": 0.0007299160060938448,
+        "val": 0.0006931250100024045,
+        "test": 0.0006217500194907188
+      }
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.0,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.03822000001673587,
+      "predict_s": {
+        "train_infer": 0.0011077910021413118,
+        "val": 0.0006527910009026527,
+        "test": 0.0006133750139269978
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.3,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.002514249994419515,
+      "encode_transform_s": {
+        "train_infer": 0.000919749989407137,
+        "val": 0.0005106250173412263,
+        "test": 0.0004850830009672791
+      },
+      "model_fit_s": 0.09301245902315713,
+      "predict_s": {
+        "train_infer": 0.0007016659947112203,
+        "val": 0.0005737080064136535,
+        "test": 0.0005916660011280328
+      }
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.3,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.00890358301694505,
+      "encode_transform_s": {
+        "train_infer": 0.0009822499996516854,
+        "val": 0.0004992910253349692,
+        "test": 0.00048070799675770104
+      },
+      "model_fit_s": 0.08976991698727943,
+      "predict_s": {
+        "train_infer": 0.0007741249864920974,
+        "val": 0.0006038329738657922,
+        "test": 0.0007178329979069531
+      }
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.3,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.002896166988648474,
+      "encode_transform_s": {
+        "train_infer": 0.0015816249942872673,
+        "val": 0.0010054169979412109,
+        "test": 0.0005520840059034526
+      },
+      "model_fit_s": 0.09459229197818786,
+      "predict_s": {
+        "train_infer": 0.0013829579984303564,
+        "val": 0.0006389159825630486,
+        "test": 0.0005933750071562827
+      }
+    }
+  },
+  {
+    "scenario": "noise",
+    "param": "label_noise",
+    "value": 0.3,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 16,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.03302799997618422,
+      "predict_s": {
+        "train_infer": 0.0016592920001130551,
+        "val": 0.0008912079792935401,
+        "test": 0.0006900830194354057
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.0,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0024947499914560467,
+      "encode_transform_s": {
+        "train_infer": 0.0010311660007573664,
+        "val": 0.0009999999892897904,
+        "test": 0.0005432920006569475
+      },
+      "model_fit_s": 0.08461516699753702,
+      "predict_s": {
+        "train_infer": 0.000818000000435859,
+        "val": 0.0006123750063125044,
+        "test": 0.0006770830077584833
+      }
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.0,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.00892095800372772,
+      "encode_transform_s": {
+        "train_infer": 0.0010099580103997141,
+        "val": 0.000978416996076703,
+        "test": 0.0006147910025902092
+      },
+      "model_fit_s": 0.09586829101317562,
+      "predict_s": {
+        "train_infer": 0.0008317909960169345,
+        "val": 0.0005795829929411411,
+        "test": 0.0006522499897982925
+      }
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.0,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.002928707981482148,
+      "encode_transform_s": {
+        "train_infer": 0.0009608749824110419,
+        "val": 0.0005280839977785945,
+        "test": 0.0004992089816369116
+      },
+      "model_fit_s": 0.09312720800517127,
+      "predict_s": {
+        "train_infer": 0.0008392920135520399,
+        "val": 0.0006044160109013319,
+        "test": 0.0006110000249464065
+      }
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.0,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.03560416697291657,
+      "predict_s": {
+        "train_infer": 0.0014984589943196625,
+        "val": 0.0007147080032154918,
+        "test": 0.0006572499987669289
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.3,
+    "seed": 42,
+    "method": "naive_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0024103340110741556,
+      "encode_transform_s": {
+        "train_infer": 0.0009330419998150319,
+        "val": 0.0006078330043237656,
+        "test": 0.0005290420085657388
+      },
+      "model_fit_s": 0.08908862501266412,
+      "predict_s": {
+        "train_infer": 0.0008536659879609942,
+        "val": 0.0005987500189803541,
+        "test": 0.0005850000015925616
+      }
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.3,
+    "seed": 42,
+    "method": "oof_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.008870166988344863,
+      "encode_transform_s": {
+        "train_infer": 0.0016358330030925572,
+        "val": 0.0006144169892650098,
+        "test": 0.000528458011103794
+      },
+      "model_fit_s": 0.10048329198616557,
+      "predict_s": {
+        "train_infer": 0.0017265000205952674,
+        "val": 0.000549457996385172,
+        "test": 0.0007652089989278466
+      }
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.3,
+    "seed": 42,
+    "method": "ordered_te",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0029449999856296927,
+      "encode_transform_s": {
+        "train_infer": 0.00096750000375323,
+        "val": 0.0006125000072643161,
+        "test": 0.0010440420010127127
+      },
+      "model_fit_s": 0.10395129199605435,
+      "predict_s": {
+        "train_infer": 0.0007877500029280782,
+        "val": 0.0007261659775394946,
+        "test": 0.0005749580159317702
+      }
+    }
+  },
+  {
+    "scenario": "unseen",
+    "param": "unseen_frac",
+    "value": 0.3,
+    "seed": 42,
+    "method": "catboost",
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.03147250000620261,
+      "predict_s": {
+        "train_infer": 0.0011937499803025275,
+        "val": 0.0006996250012889504,
+        "test": 0.0006650410068687052
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    }
+  }
+]

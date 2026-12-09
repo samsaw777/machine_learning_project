@@ -1,0 +1,71 @@
+# Frozen before any test-set evaluation. No hyperparameter search is performed anywhere.
+mode: full
+seeds: [42, 43, 44]
+val_size: 0.2            # stratified validation partition carved from official adult.data
+
+encoder:                 # identical for all three custom encoders
+  prior: 0.5             # fixed p (deliberate educational choice; Adult positive rate is ~0.24)
+  smoothing: 10          # a
+  oof_folds: 5
+  ordered_permutations: 1
+
+hgb:                     # shared downstream classifier for custom encoders
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  min_samples_leaf: 20
+  l2_regularization: 0.0
+  early_stopping: false  # must stay false: encoder is fit before any internal split
+
+catboost:
+  iterations: 1000
+  learning_rate: 0.05
+  depth: 6
+  l2_leaf_reg: 3
+  boosting_type: Ordered
+  thread_count: 4
+  od_type: Iter
+  od_wait: 50            # early stopping on the external validation partition only
+  use_best_model: true
+
+synthetic:
+  seeds: [42, 43, 44]
+  n_train: 10000
+  n_val: 5000
+  n_test: 5000
+  rare_max_count: 10     # training count 1..10 = rare, >10 = frequent, 0 = unseen
+  baseline:
+    n_levels: 1000
+    zipf_s: 1.0
+    cat_effect_sd: 1.5
+    num_coef: 1.0
+    intercept: -0.5
+    label_noise: 0.05
+    unseen_frac: 0.0
+    noise_cat_levels: 2000
+  sweeps:                # one factor at a time, others at baseline
+    rarity: {param: n_levels, values: [50, 500, 2000, 8000]}
+    noise: {param: label_noise, values: [0.0, 0.1, 0.2, 0.3, 0.4]}
+    unseen: {param: unseen_frac, values: [0.0, 0.1, 0.3, 0.5]}
+  null_check:
+    n_levels: 8000
+    zipf_s: 0.0
+    cat_effect_sd: 0.0
+    num_coef: 0.0
+    intercept: 0.0
+    label_noise: 0.0
+    unseen_frac: 0.0
+    noise_cat_levels: 2000
+  catboost:
+    iterations: 500
+    learning_rate: 0.08
+    depth: 6
+    l2_leaf_reg: 3
+    boosting_type: Ordered
+    thread_count: 4
+    od_type: Iter
+    od_wait: 50
+    use_best_model: true
+  smoothing_sensitivity:   # validation split of the synthetic baseline only
+    enabled: true
+    values: [0, 1, 10, 100, 1000]

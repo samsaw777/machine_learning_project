@@ -1,0 +1,149 @@
+{
+  "command": "scripts/run_adult.py --config configs/full.yaml --out results/full",
+  "config_path": "configs/full.yaml",
+  "config": {
+    "mode": "full",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "val_size": 0.2,
+    "encoder": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1
+    },
+    "hgb": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    },
+    "catboost": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "synthetic": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n_train": 10000,
+      "n_val": 5000,
+      "n_test": 5000,
+      "rare_max_count": 10,
+      "baseline": {
+        "n_levels": 1000,
+        "zipf_s": 1.0,
+        "cat_effect_sd": 1.5,
+        "num_coef": 1.0,
+        "intercept": -0.5,
+        "label_noise": 0.05,
+        "unseen_frac": 0.0,
+        "noise_cat_levels": 2000
+      },
+      "sweeps": {
+        "rarity": {
+          "param": "n_levels",
+          "values": [
+            50,
+            500,
+            2000,
+            8000
+          ]
+        },
+        "noise": {
+          "param": "label_noise",
+          "values": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4
+          ]
+        },
+        "unseen": {
+          "param": "unseen_frac",
+          "values": [
+            0.0,
+            0.1,
+            0.3,
+            0.5
+          ]
+        }
+      },
+      "null_check": {
+        "n_levels": 8000,
+        "zipf_s": 0.0,
+        "cat_effect_sd": 0.0,
+        "num_coef": 0.0,
+        "intercept": 0.0,
+        "label_noise": 0.0,
+        "unseen_frac": 0.0,
+        "noise_cat_levels": 2000
+      },
+      "catboost": {
+        "iterations": 500,
+        "learning_rate": 0.08,
+        "depth": 6,
+        "l2_leaf_reg": 3,
+        "boosting_type": "Ordered",
+        "thread_count": 4,
+        "od_type": "Iter",
+        "od_wait": 50,
+        "use_best_model": true
+      },
+      "smoothing_sensitivity": {
+        "enabled": true,
+        "values": [
+          0,
+          1,
+          10,
+          100,
+          1000
+        ]
+      }
+    }
+  },
+  "started": "2026-11-02T14:46:56",
+  "finished": "2026-11-02T14:48:04-0500",
+  "runtime_s": 68.18513989448547,
+  "env": {
+    "python": "3.12.16",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "pytest": "9.2.0",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "dataset_sha256": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
+    "adult.names": "c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a"
+  },
+  "notes": [
+    "metrics unweighted; fnlwgt is a predictor, not a weight",
+    "configurations fixed in the config file before any run; no tuning",
+    "test labels used only for final metric computation",
+    "CatBoost uses validation partition for early stopping; HGB uses fixed max_iter",
+    "train_resub = custom-encoder training encodings; train_infer = full-training mapping applied to training rows (CatBoost: model.predict on training rows)"
+  ]
+}

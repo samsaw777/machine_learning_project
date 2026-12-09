@@ -1,0 +1,65 @@
+{
+  "source_page": "https://archive.ics.uci.edu/dataset/2/adult",
+  "source_urls": {
+    "adult.data": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data",
+    "adult.test": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test",
+    "adult.names": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.names"
+  },
+  "sha256": {
+    "adult.data": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "adult.test": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
+    "adult.names": "c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a"
+  },
+  "train_file": {
+    "rows": 32561,
+    "positive_rate": 0.2408095574460244,
+    "missing_before_fill": {
+      "workclass": 1836,
+      "occupation": 1843,
+      "native-country": 583
+    }
+  },
+  "test_file": {
+    "rows": 16281,
+    "positive_rate": 0.23622627602727106,
+    "missing_before_fill": {
+      "workclass": 963,
+      "occupation": 966,
+      "native-country": 274
+    }
+  },
+  "overlap": {
+    "test_rows_with_exact_feature_match_in_train": 26,
+    "fraction_of_test": 0.0015969535040845158,
+    "of_which_label_also_seen_for_that_row_in_train": 23,
+    "duplicate_feature_rows_within_train": 25,
+    "duplicate_feature_rows_within_test": 6,
+    "action": "none; official split preserved, overlap documented as a limitation"
+  },
+  "numeric_features": [
+    "age",
+    "fnlwgt",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "categorical_features": [
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country"
+  ],
+  "preprocessing": [
+    "strip whitespace in all fields",
+    "skip first line of adult.test (comment/header)",
+    "remove trailing '.' from test labels; >50K->1, <=50K->0",
+    "'?' -> missing; categorical missing -> explicit level 'Missing'",
+    "numeric median imputation fitted on training partition only (no numeric NaNs present)",
+    "fnlwgt used as an ordinary predictor; metrics are unweighted"
+  ]
+}

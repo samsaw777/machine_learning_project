@@ -1,0 +1,83 @@
+# Smoke test: tiny budgets, one seed. NOT results.
+mode: smoke
+seeds:
+- 42
+val_size: 0.2
+encoder:
+  prior: 0.5
+  smoothing: 10
+  oof_folds: 5
+  ordered_permutations: 1
+hgb:
+  max_iter: 30
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  min_samples_leaf: 20
+  l2_regularization: 0.0
+  early_stopping: false
+catboost:
+  iterations: 30
+  learning_rate: 0.05
+  depth: 6
+  l2_leaf_reg: 3
+  boosting_type: Ordered
+  thread_count: 4
+  od_type: Iter
+  od_wait: 50
+  use_best_model: true
+synthetic:
+  seeds:
+  - 42
+  n_train: 2000
+  n_val: 1000
+  n_test: 1000
+  rare_max_count: 10
+  baseline:
+    n_levels: 1000
+    zipf_s: 1.0
+    cat_effect_sd: 1.5
+    num_coef: 1.0
+    intercept: -0.5
+    label_noise: 0.05
+    unseen_frac: 0.0
+    noise_cat_levels: 2000
+  sweeps:
+    rarity:
+      param: n_levels
+      values:
+      - 50
+      - 2000
+    noise:
+      param: label_noise
+      values:
+      - 0.0
+      - 0.3
+    unseen:
+      param: unseen_frac
+      values:
+      - 0.0
+      - 0.3
+  null_check:
+    n_levels: 8000
+    zipf_s: 0.0
+    cat_effect_sd: 0.0
+    num_coef: 0.0
+    intercept: 0.0
+    label_noise: 0.0
+    unseen_frac: 0.0
+    noise_cat_levels: 2000
+  catboost:
+    iterations: 30
+    learning_rate: 0.08
+    depth: 6
+    l2_leaf_reg: 3
+    boosting_type: Ordered
+    thread_count: 4
+    od_type: Iter
+    od_wait: 50
+    use_best_model: true
+  smoothing_sensitivity:
+    enabled: true
+    values:
+    - 1
+    - 10

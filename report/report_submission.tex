@@ -1,0 +1,1106 @@
+% ---------------------------------------------------------------------------
+% Target Encoding and Ordered Boosting: A Replication and Extension of CatBoost
+% Sameep Sawant - CS6140 Machine Learning
+%
+% Single-file submission copy: main body, bibliography and appendices.
+% Requires plain_vs_ordered.png uploaded beside this file.
+% Compile twice (or use latexmk) so the appendix cross-references resolve.
+% ---------------------------------------------------------------------------
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{titling}
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+
+% Inline pointer to an appendix item: bold brackets, blue clickable number.
+\newcommand{\apx}[1]{\textbf{[}\hyperref[#1]{\textcolor{blue}{\ref*{#1}}}\textbf{]}}
+\titlespacing*{\section}{0pt}{1.6ex plus 0.5ex minus 0.2ex}{0.8ex plus 0.2ex}
+\setlist{nosep}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\droptitle}{-3em}
+\pretitle{\begin{center}\Large\bfseries}
+\posttitle{\par\end{center}\vspace{-1.2em}}
+\preauthor{\begin{center}\normalsize}
+\postauthor{\par\end{center}\vspace{-1.4em}}
+\predate{\begin{center}\normalsize}
+\postdate{\par\end{center}\vspace{-1.5em}}
+
+% Table defaults: a little more air between rows, flush-left captions width.
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTcapwidth}{\textwidth}
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+
+\title{Target Encoding and Ordered Boosting: A Replication and Extension of CatBoost}
+\author{Sameep Sawant}
+\date{CS6140 Machine Learning \textperiodcentered{} December 2026}
+
+\begin{document}
+\fontsize{10.5}{12.6}\selectfont
+\maketitle
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Gradient-boosted decision trees work well on tabular data, but many datasets
+contain categorical features such as occupation or job title. To use these
+features in a tree that splits on numeric thresholds, one option is to
+replace each category with a statistic such as the average target value
+for that category. If the average includes the label of the row being
+encoded, the model can indirectly see the answer it is trying to predict.
+This is a form of \emph{target leakage}. Prokhorenkova et al.\ (2018)
+identified a related problem in standard gradient boosting, where a row's
+label can influence the model used to compute that row's gradient. CatBoost
+addresses both problems by choosing an order for the training examples and
+using only earlier examples when computing the statistic or fitting the
+model used to estimate the gradient for a given row.
+
+CatBoost combines ordered target statistics with symmetric trees, feature
+combinations, and its own training and stopping procedures. I wanted to
+see what changing the encoding would do on its own. I implemented six
+variants of target statistics and evaluated each one with the same
+HistGradientBoosting setup. I also included CatBoost as a reference for
+how the full system performed.
+
+\textbf{Contributions}
+\begin{enumerate}
+  \item On Amazon, whose categorical columns are high-cardinality and often rare,
+  greedy target statistics gave 72.3\% higher test log loss than ordered target
+  statistics. On Adult, I found no measurable difference between the two. Under
+  random labels the same encoder reached 0.9852 training AUC against 0.5053 at
+  test, while the corrected encoders learned nothing.
+
+  \item The CatBoost comparisons pointed to ordered boosting as the main
+  contributor on Adult and to feature combinations on Amazon. Removing feature
+  combinations on Amazon increased test log loss by 10.6\%.
+
+  \item At 40\% training label noise, CatBoost's test AUC lead over cross-fitted
+  target encoding with HistGradientBoosting fell from 0.128 to 0.047, both with
+  clean validation labels, once the two models used the same early stopping
+  procedure.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Prerequisites}
+
+\noindent\textbf{Categorical features in boosted trees.}\par
+\noindent
+Gradient boosting fits trees one at a time. Each new tree uses the
+negative gradients of the loss to improve the current predictions.
+Both models I use split on numeric thresholds, so every categorical
+column must be converted before training.
+A categorical feature such as city has no natural order, so assigning
+integers to Boston and Mumbai would give the cities an arbitrary order.
+Two common ways to turn categories into numeric features are one-hot
+encoding and target statistics.
+
+\noindent\textbf{Encoding categorical features.}
+\begin{enumerate}
+  \item \textbf{One-hot encoding} -- This creates one binary column per
+  category without using the labels. It works well when a feature has
+  few categories, but it can create thousands of columns when a feature
+  has many categories. Each split on an indicator checks for a single
+  category.
+
+  \item \textbf{Target statistics} -- This replaces each category with a
+  smoothed average of its training labels. The average is pulled toward a
+  prior $p$, a starting value such as $0.5$ or the overall positive rate
+  in the training set. Rare categories stay closer to $p$, and unseen
+  categories receive $p$ itself. This gives one numeric column per feature
+  and lets a split group categories with similar target rates. If the
+  average includes the row's own label, changing that label from 0 to 1
+  shifts the encoding by $1/(n_c+a)$, where $n_c$ is the category count and
+  $a$ is the prior's weight. With the same prior weight, the shift is
+  largest for small categories.~\apx{app:ts-formula}
+\end{enumerate}
+
+I looked at both approaches before starting the experiments. I chose
+target statistics for the encoding comparison because I wanted to see
+when using training labels to build a feature leads to leakage. This
+problem motivated CatBoost's ordered target statistics. The paper also
+uses earlier training examples to address a related problem in how
+boosting computes gradients.
+
+\noindent\textbf{Where leakage enters.}\par
+\noindent
+The CatBoost paper gives two properties for a target encoder. Under
+\textbf{P1}, the expected encoding should be the same for a training row
+and a test row with the same label. Under \textbf{P2}, the method should
+make use of all the training data.
+
+\begin{enumerate}
+  \item \textbf{Greedy and leave-one-out encoding} -- Both can violate
+  P1. Greedy encoding directly includes the row's own label.
+  Leave-one-out encoding removes it, but the remaining count of positive
+  labels can still reveal which label was left out.~\apx{app:loo-example}
+
+  \item \textbf{Holdout encoding} -- This addresses P1 by using separate
+  subsets to estimate the statistics and fit the model. It falls short of
+  P2 because each step uses only part of the training data.
+
+  \item \textbf{Cross-fitting (out-of-fold, or OOF)} -- Each training fold
+  is encoded using only the other folds. This keeps a row's own label out
+  of its encoding and uses every row to fit the model. If test encodings
+  use the full training split, their statistics can use more rows than
+  those for a training fold, so the strict P1 equality is not guaranteed.
+  I used cross-fitting as a baseline to test what ordering adds once each
+  row's own label has been excluded.
+\end{enumerate}
+
+\noindent\textbf{Evaluation and implementation.}
+\begin{enumerate}
+  \item \textbf{Metrics} -- I used ROC-AUC to measure ranking and log loss
+  to evaluate predicted probabilities. If the ranking stays the same,
+  AUC stays the same, while more confident mistakes can increase log loss.
+
+  \item \textbf{Data splits} -- I fitted the models on the training split,
+  used the validation split for early stopping where applicable, and
+  reported the final results on the test split.
+
+  \item \textbf{Implementation} -- I wrote the six encoders in Python and
+  evaluated each with the same \texttt{HistGradientBoostingClassifier}
+  setup. I included \texttt{CatBoostClassifier} as a reference for the
+  full CatBoost system.~\apx{app:software}
+\end{enumerate}
+% ---------------------------------------------------------------------------
+\section{What the paper proposes}
+
+\begin{enumerate}
+  \item \textbf{Ordered target statistics} -- The paper randomly orders
+  the training rows and encodes each row using only earlier rows in that
+  order. This keeps the current row's label out of its own encoding.
+  Every row is still available to fit the model, and its label can
+  contribute to the encodings of later rows. This is how the paper
+  addresses P1 and P2 together. Rows near the start of a permutation have
+  few earlier examples from the same category, so their estimates are
+  noisier and depend more on the prior. Averaging across permutations
+  reduces the effect of where a row lands in any one ordering. I
+  implemented both a single-permutation encoder and an encoder that
+  averaged over four permutations, then tested them with the same
+  downstream model as the other encoders.
+
+  \item \textbf{Ordered boosting} -- In standard boosting, the prediction
+  used to compute a training row's gradient comes from a model that has
+  already been fitted using that row. The paper calls the resulting
+  difference between predictions for training rows and unseen rows
+  \emph{prediction shift}. Ordered boosting computes each row's gradient
+  using a prediction from a model fitted only on earlier rows in the
+  permutation. I compared CatBoost's Plain and Ordered modes with the
+  encoding settings held fixed. Both modes use ordered target statistics,
+  so this comparison isolates the boosting scheme.
+
+  \item \textbf{Feature combinations} -- CatBoost builds composite
+  categories from multiple columns as it grows trees. For example,
+  combining occupation and education allows the model to estimate a
+  target rate for a specific pair. I tested the effect of allowing
+  these combinations by varying \texttt{max\_ctr\_complexity}.
+\end{enumerate}
+
+The first two changes use the same idea at different steps. Ordered
+target statistics restrict which labels are used to build a row's
+input feature. Ordered boosting restricts which rows are used to fit
+the model that supplies the prediction for that row's gradient.
+
+The paper compares encodings within CatBoost, so I wanted to see whether
+the same ranking would hold with a different model. I also wanted to
+see how much the stopping rule affected the comparison and whether
+the results changed as categories became rarer or training labels
+became noisier. To test this, I held the downstream model fixed across
+encodings, compared fixed iteration budgets with matched early stopping,
+and ran controlled experiments on category rarity and label noise.
+% ---------------------------------------------------------------------------
+\section{What I did and how I ran it}
+
+\noindent\textbf{Model comparisons}\par
+\begin{enumerate}
+  \item \textbf{Encoding comparison} -- I implemented six target-statistic
+  encoders: greedy, holdout, leave-one-out, five-fold out-of-fold, ordered
+  with one permutation, and ordered averaged over four permutations. I used
+  the same \texttt{HistGradientBoostingClassifier} settings for all six
+  so I could compare the encoding methods with the downstream model
+  held fixed.
+
+  \item \textbf{CatBoost comparisons} -- I compared Plain and Ordered
+  boosting using \texttt{boosting\_type}. Both modes use ordered target
+  statistics, so I could change the boosting scheme while keeping the
+  encoding settings fixed. I used \texttt{max\_ctr\_complexity} to test
+  the effect of allowing feature combinations. In comparisons with
+  the HistGradientBoosting pipelines, I reported CatBoost as a reference
+  for the full system. Differences in tree structure, bootstrap scheme,
+  and regularization mean that this comparison cannot isolate how much
+  of the performance gap comes from the encoding or boosting scheme.
+\end{enumerate}
+
+\noindent\textbf{Datasets}\par
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Datasets used in this project.}
+\label{tab:datasets}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Dataset & Rows & Train / val / test & Categorical features & Base rate \\
+\midrule
+Adult                  & 48,842 & 26,048 / 6,513 / 16,281 & 8 columns, 2--42 levels each      & 0.241 \\
+Amazon Employee Access & 32,769 & 20,972 / 5,243 / 6,554  & 9 ID columns                      & 0.942 \\
+Synthetic              & 20,000 & 10,000 / 5,000 / 5,000  & 1 signal, 1 nuisance column       & $\approx$ 0.43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Adult} -- I used the paper's benchmark and kept its
+  official test file. Adult gave me a comparison on a dataset with
+  relatively few levels per categorical feature.
+
+  \item \textbf{Amazon Employee Access} -- I used a fixed stratified
+  20\% test split. The \texttt{RESOURCE} and \texttt{MGR\_ID} columns
+  have 7,518 and 4,243 levels, respectively. Based on the training
+  frequency of each \texttt{RESOURCE} level, the test set averaged
+  about 2,970 rows with frequent levels, 2,558 with rare levels
+  (1 to 10 training occurrences), and 1,027 with unseen levels.
+  These counts are rounded means over three seeds.
+
+  \item \textbf{Synthetic data} -- I used a signal column with 1,000
+  levels drawn from a Zipf distribution ($s=1.0$), a nuisance column
+  with 2,000 levels, and numeric features. The baseline used 5\%
+  label noise. Noise is applied to training and validation labels;
+  test labels are always clean. I also ran clean-validation variants,
+  where only the training labels are flipped, so that the stopping rule
+  could be compared without noise in the selection signal. I varied
+  category rarity, the fraction of unseen levels, and the training
+  label noise rate one at a time. The noise sweep ranged from 0\% to
+  40\%. I also ran a random-label check to see whether an encoder let
+  the model recover label information from the training features.
+\end{enumerate}
+
+\noindent\textbf{Run settings}\par
+\begin{enumerate}
+  \item \textbf{Prior and held-out encodings} -- I set the prior weight
+  to $a=10$ and evaluated $p=0.5$ and the training positive rate.
+  I encoded validation and test rows using mappings built from training
+  rows only. Unseen categories received the prior $p$.
+
+  \item \textbf{Reporting} -- I report the mean over seeds 42, 43,
+  and 44, with $\pm$ indicating the standard deviation across runs.
+  I used fixed hyperparameters and froze the configuration before
+  evaluating on the test sets.~\apx{app:fixed-settings}
+\end{enumerate}
+% ---------------------------------------------------------------------------
+\section{Checkpoint limitations and revisions}
+
+The checkpoint left six questions open. Three came from checkpoint
+feedback, and three came from my review of the experiments. I addressed
+each in the final runs.
+
+\begin{enumerate}
+  \item \textbf{Ordered encoding and ordered boosting (checkpoint feedback)}
+  -- At the checkpoint, I explained the distinction but ran CatBoost
+  only in Ordered mode. In the final runs, I tested ordered encoding
+  with my own encoder and HGB, which uses standard boosting. I tested
+  ordered boosting by comparing CatBoost's Plain and Ordered modes.
+  Both modes use ordered target statistics, so changing
+  \texttt{boosting\_type} isolates the boosting scheme.
+
+  \item \textbf{Early stopping (my review)} -- At the checkpoint,
+  CatBoost selected between 827 and 989 iterations using the validation
+  split, while HGB ran for a fixed 300 iterations. The comparison
+  therefore included the effect of the stopping rule. In the final
+  runs, I let HGB select its iteration count on the same validation
+  split and added a fixed-budget run for CatBoost.
+
+  \item \textbf{Missing encoding baselines (my review)} -- The
+  checkpoint omitted holdout and leave-one-out target statistics, so I
+  could only compare part of the ranking in the paper's Table~4. I added
+  both encoders and evaluated all six variants with the same HGB
+  setup.~\apx{app:table4-comparison}
+
+  \item \textbf{Label noise (checkpoint feedback, 20 November)} --
+  I added per-run label hashes to verify that all methods received the
+  same training labels at each noise level. The rows flipped at each
+  level were a subset of those flipped at higher levels. The features
+  and test labels stayed intact. I report the runs with clean validation
+  labels first.~\apx{app:noise-audit}
+
+  \item \textbf{Choice of prior (checkpoint feedback)} -- At the
+  checkpoint, I used $p=0.5$ throughout, although Adult's base rate is
+  0.241. In the final runs, I evaluated each encoder with $p=0.5$ and
+  with the training base rate on all three datasets.
+
+  \item \textbf{High-cardinality benchmark (my review)} -- The
+  checkpoint used Adult and synthetic data. The encoders performed
+  similarly on Adult, where the categorical columns have relatively
+  few levels. I added Amazon Employee Access, another benchmark from
+  the paper, to test the encoders on real data with thousands of
+  levels in some columns.
+\end{enumerate}
+
+The revised code reproduces the checkpoint results exactly under the
+original settings.~\apx{app:repro} Matching the stopping
+rules reduced CatBoost's AUC lead at high label noise, as discussed
+in Section~6.5.
+% ---------------------------------------------------------------------------
+\section{Results and observations}
+
+I first compared the encoders on Adult, where their scores were close.
+I then used random labels to check for leakage and Amazon Employee
+Access to see whether the same problem appeared on real data with
+rare categories. Every claim in the paper that I could check is set
+against what the runs produced.~\apx{app:scorecard}
+
+\noindent\textbf{6.1 The encoders performed similarly on Adult.}\par
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Adult test results for the three main encoders and the CatBoost system reference.}
+\label{tab:adult}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Test AUC & Test log loss \\
+\midrule
+Greedy (naive) TE + HGB              & 0.9265 & 0.2778 \\
+OOF TE + HGB                         & 0.9263 & 0.2784 \\
+Ordered TE + HGB                     & 0.9257 & 0.2801 \\
+\addlinespace[2pt]
+CatBoost (Ordered, system reference) & 0.9293 & 0.2733 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three encoders were within 0.001 AUC of each other. Greedy encoding
+had about 0.8\% lower log loss than ordered encoding, whereas the paper
+reported a 1.1\% penalty for greedy encoding. Adult's categorical
+columns have only 2--42 levels, and the test set contained no levels
+unseen in training. For levels with many training rows, the effect of
+including a row's own label is small because its contribution shrinks
+roughly as $1/n_c$.~\apx{app:adult-results}
+
+\medskip
+\noindent\textbf{6.2 Leakage was more visible with rare categories.}\par
+\noindent
+In the synthetic check with random labels and 8,000 uniformly sampled
+levels, greedy encoding reached 0.9852 training AUC and 0.5053 test
+AUC. Its test log loss was 2.0880, compared with 0.6931 for a constant
+prediction of 0.5. The model ranked the random labels almost perfectly
+in training, then made overconfident mistakes on test rows. The
+encoders designed to reduce leakage stayed near 0.72 test log loss.
+
+On Amazon, greedy encoding had 72.3\% higher log loss than ordered
+encoding with the base-rate prior, compared with the paper's reported
+40\% penalty. Greedy log loss was 0.362 on rare \texttt{RESOURCE} levels
+and 0.260 on frequent levels. Together with the small differences on
+Adult, this supports the idea that a row's own label has a larger
+effect when its category contains fewer training
+examples.~\apx{app:amazon-results}~\apx{app:rarity}
+
+On Adult, holdout encoding had 2.6\% higher log loss than ordered
+encoding, close to the paper's 2.1\%. Leave-one-out reached a test
+AUC of 0.41. This is consistent with HGB picking up the small shifts
+that leave-one-out introduces when it removes each row's label from
+its category total.~\apx{app:table4-comparison}
+
+\medskip
+\noindent\textbf{6.3 Ordered boosting helped on Adult and hurt on Amazon.}\par
+\noindent
+With the encoding settings held fixed, Ordered had lower test log loss
+than Plain on Adult in all 12 seed-by-configuration comparisons, by
+1.15 to 1.49\%, against the 1.1\% reported in the paper. On Amazon,
+Plain had lower log loss in all 12, by 0.9 to 1.6\%, against the
+paper's 0.6\%. Both directions reproduce. The paper describes ordered
+boosting as particularly useful on small datasets. In my experiments,
+Ordered helped on Adult, which has 48,842 rows, and hurt on Amazon,
+which has 32,769. Dataset size alone does not explain which boosting
+mode performed better. Figure~\ref{fig:pvo} gives these results
+alongside the paper's values for all eight settings
+tested.~\apx{app:plain-ordered}
+
+\medskip
+\noindent\textbf{6.4 Different CatBoost components helped on each dataset.}\par
+\noindent
+On Amazon, removing feature combinations increased log loss by 10.6\%
+and reduced AUC by 0.028. Removing them had little effect on Adult.
+On Adult, the improvement appeared when I switched from Plain to
+Ordered boosting.
+
+\medskip
+\noindent\textbf{6.5 Early stopping explained much of the gap under label noise.}\par
+\noindent
+At 40\% synthetic label noise, the checkpoint showed CatBoost ahead of
+out-of-fold encoding with HGB by 0.149 AUC. I initially took that as
+evidence that CatBoost handled noisy labels better. CatBoost had
+selected its iteration count on a validation split, while HGB ran for
+a fixed 300 iterations. Letting both models use validation-selected
+stopping, with noisy validation labels, reduced the gap to 0.052. In
+the revised runs with clean validation labels, the gap fell from 0.128
+under fixed iteration budgets to 0.047 with matched early stopping.
+When I capped CatBoost at 500 iterations, its AUC was close to that of
+fixed-iteration HGB. This changed how I interpreted the checkpoint
+result. Much of the advantage depended on how the iteration count was
+chosen.~\apx{app:fixed-settings}
+
+\medskip
+\noindent\textbf{6.6 The prior mattered more on Amazon.}\par
+\noindent
+Amazon's base rate was 0.942. Replacing $p=0.5$ with the training base
+rate increased AUC by 0.053 for ordered target statistics and by 0.032
+for out-of-fold encoding. On Adult, the change had little effect.
+Ordered encoding with one permutation was the most sensitive to the
+prior. The first occurrence of every category receives exactly $p$,
+and early occurrences still have few previous labels to draw on.
+
+\medskip
+\noindent\textbf{6.7 Ordering gave no measurable advantage over cross-fitting.}\par
+\noindent
+Out-of-fold cross-fitting and ordered target statistics stayed within
+about 1.5\% test log loss of each other in every setting I tested.
+The differences were smaller than the variation across seeds. Within
+these settings, I found no measurable test log loss advantage from
+ordering the training rows.~\apx{app:table4-comparison}~\apx{app:related}
+% ---------------------------------------------------------------------------
+\section{Conclusion and limitations}
+
+The encoding comparison showed the clearest difference on Amazon,
+where rare categories were common. Greedy encoding had 72.3\% higher
+test log loss than ordered encoding. On Adult, the three main encoders
+were within 0.001 AUC of each other, and greedy encoding had slightly
+lower log loss. The boosting comparison reproduced the direction
+reported in the paper on both datasets. Ordered improved test log
+loss on Adult, while Plain performed better on Amazon.
+
+Two results changed how I interpreted the comparisons.
+
+\begin{enumerate}
+  \item \textbf{Early stopping explained much of the noise advantage}
+  -- At 40\% training label noise, CatBoost's test AUC lead over HGB
+  with out-of-fold encoding fell from 0.128 under fixed iteration
+  budgets to 0.047 with matched early stopping on clean validation
+  labels. I had initially attributed more of that gap to CatBoost's
+  handling of noisy labels.
+
+  \item \textbf{Ordering gave no measurable advantage over cross-fitting}
+  -- Five-fold cross-fitting stayed within about 1.5\% test log loss
+  of ordered encoding in every setting I tested. The differences
+  were smaller than the variation across seeds. Ordering buys
+  applicability rather than accuracy here: it needs no held-out folds,
+  which is what makes it usable in an online setting, but it gave no
+  measurable accuracy gain over cross-fitting.
+\end{enumerate}
+
+\noindent\textbf{Limitations}\par
+\noindent
+I used three seeds and ran no significance tests, so small differences
+should not be read as statistically significant. I used fixed
+hyperparameters throughout, and the results reflect those settings.
+I tested only two real datasets. Amazon provided most of the real-data
+evidence about rare categories because Adult had relatively few levels
+per feature and no unseen levels at test time. The CatBoost and HGB
+pipelines also differ in tree structure, bootstrap scheme, and
+regularization, so their comparison cannot isolate the effects of
+encoding and boosting.~\apx{app:limitations}
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\footnotesize
+
+\bibitem{catboost}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, and A.~Gulin.
+\newblock CatBoost: unbiased boosting with categorical features.
+\newblock \emph{Advances in Neural Information Processing Systems}, 31, 2018.
+\newblock \url{https://proceedings.neurips.cc/paper_files/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}
+
+\bibitem{pargent}
+F.~Pargent, F.~Pfisterer, J.~Thomas, and B.~Bischl.
+\newblock Regularized target encoding outperforms traditional methods in
+supervised machine learning with high cardinality features.
+\newblock \emph{Computational Statistics}, 37(5):2671--2692, 2022.
+\newblock \url{https://doi.org/10.1007/s00180-022-01207-6}
+
+\bibitem{morampudi}
+A.~Morampudi, P.~Padi, P.~K. Dolabehera Kakitapelli, and R.~K. Surapani.
+\newblock Noise-dependent robustness of XGBoost, LightGBM, and CatBoost.
+\newblock \emph{Algorithms}, 19(9):730, 2026.
+\newblock \url{https://doi.org/10.3390/a19090730}
+
+\bibitem{adult}
+B.~Becker and R.~Kohavi.
+\newblock Adult [dataset].
+\newblock UCI Machine Learning Repository, 1996.
+\newblock \url{https://doi.org/10.24432/C5XW20}
+
+\bibitem{amazon}
+Amazon.com employee access challenge [dataset].
+\newblock Kaggle, 2013.
+\newblock I used the training file obtained through
+\texttt{catboost.datasets.amazon()}; its SHA-256 checksum is recorded in
+\texttt{src/te/data.py}.
+\newblock \url{https://www.kaggle.com/c/amazon-employee-access-challenge}
+
+\end{thebibliography}
+
+\clearpage
+\begin{center}\Large\bfseries Appendix\end{center}
+\vspace{0.6em}
+\setcounter{section}{0}
+
+\section{Target statistics: formula, worked example, and software}
+\label{app:prerequisites}
+
+\subsection{The smoothed target statistic}
+\label{app:ts-formula}
+
+For a categorical column $x$ with level $x_k$ on row $k$, the encoded value is
+
+\[
+\hat{x}_k \;=\; \frac{\sum_{j \in D_k} \mathbf{1}[x_j = x_k]\, y_j \;+\; a p}
+                     {\sum_{j \in D_k} \mathbf{1}[x_j = x_k] \;+\; a}
+\]
+
+where $D_k$ is the set of rows allowed to contribute to row $k$'s encoding, $p$ is the
+prior and $a$ is its weight in units of imaginary rows. The six variants differ only in
+how $D_k$ is chosen:
+
+\begin{itemize}
+  \item \textbf{Greedy:} $D_k$ is the whole training set, row $k$ included.
+  \item \textbf{Holdout:} the training set is split in two; statistics come from one half,
+        the model is fitted on the other.
+  \item \textbf{Leave-one-out:} $D_k$ is the whole training set except row $k$.
+  \item \textbf{Out-of-fold ($K = 5$):} $D_k$ is the four folds that do not contain row $k$.
+  \item \textbf{Ordered:} $D_k$ is the rows preceding $k$ in a random permutation.
+  \item \textbf{Ordered $\times 4$:} the mean of four such encodings under four permutations.
+\end{itemize}
+
+Throughout this project $a = 10$, and $p$ is evaluated at both $0.5$ and the training base
+rate. At inference time every variant uses one stored mapping built from training rows
+only; a level absent from training receives exactly $p$.
+
+\subsection{Why leave-one-out leaks}
+\label{app:loo-example}
+
+Take a single category containing $n = 5$ training rows, of which $k = 2$ are positive,
+with $a = 10$ and $p = 0.5$. Under leave-one-out, row $i$ is encoded from the other four
+rows, so the numerator is $k - y_i + ap$ and the denominator is $n - 1 + a = 14$:
+
+\[
+\text{positive rows:}\;\; \frac{2 - 1 + 5}{14} = 0.4286
+\qquad
+\text{negative rows:}\;\; \frac{2 - 0 + 5}{14} = 0.5000
+\]
+
+Every positive row in the category receives 0.4286 and every negative row 0.5000. A single
+threshold anywhere between them separates the training set perfectly, even though the
+feature is constant within the category and carries no information at all. At test time
+the same category maps to $(2 + 5)/(5 + 10) = 0.4667$ for every row, which falls between
+the two training values, so the rule the model learned transfers nothing.
+
+This is why leave-one-out collapses so much further here than in the paper: a histogram
+learner with 255 bins can resolve a gap of 0.07, and the paper's reported $+5.5\%$ penalty
+becomes $+1267\%$ on Adult (Table~\ref{tab:adultvar}).
+
+\subsection{Software}
+\label{app:software}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Software used, by task. Versions are those recorded in the run manifests.}
+\label{tab:stack}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+Task & Tool \\
+\midrule
+Language and platform & Python 3.12.16, macOS (arm64) \\
+Data handling and splits & pandas 3.1.0, NumPy 2.5.4 \\
+Downstream model (held fixed) & scikit-learn 1.9.1, \texttt{HistGradientBoostingClassifier} \\
+Cross-fitting and metrics & scikit-learn \texttt{KFold}, \texttt{roc\_auc\_score}, \texttt{log\_loss} \\
+Reference implementation & catboost 1.2.10, \texttt{CatBoostClassifier} \\
+Six target-statistic encoders & written from scratch; no encoding library used \\
+Experiment configuration & PyYAML 6.0.3, one YAML file per run \\
+Figures & matplotlib 3.11.2, seaborn 0.13.2 \\
+Correctness tests & pytest 9.2.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Replication scorecard}
+\label{app:scorecard}
+
+Every quantitative claim in the paper that this project could check, against what the runs
+produced. Percentages are changes relative to ordered target statistics unless stated
+otherwise; where two figures are given, the first is log loss and the second zero-one loss.
+Adult unless a row says Amazon.
+
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+Paper claim & Paper & This project & Verdict \\
+\midrule
+\endfirsthead
+\toprule
+Paper claim & Paper & This project & Verdict \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\footnotesize\emph{continued on the next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+CatBoost (Ordered) log loss / zero-one & 0.270 / 0.127 & 0.2733 / 0.1250 & close; different split, no tuning \\
+Plain vs Ordered, log loss & +1.1\% & +1.15 to +1.49\% (12/12 pairs positive) & \textbf{reproduced} \\
+Plain vs Ordered, zero-one & $-$0.1\% & +0.9 to +2.7\% & not reproduced; mine favours Ordered more \\
+Ordered ``particularly useful on small datasets'' & qualitative & yes on Adult; no on 10k synthetic with early stopping & partly; depends on stopping and data \\
+Ordered run time & $\approx$1.7$\times$ Plain (Epsilon) & 2.1--3.6$\times$ (Adult) & slower than reported, different dataset \\
+Holdout TS vs ordered & +2.1\% / +2.0\% & +2.6\% / +2.8\% & \textbf{reproduced} \\
+Leave-one-out TS vs ordered & +5.5\% / +3.7\% & +1267\% / +85\% & direction reproduced; magnitude depends on the model \\
+Greedy TS vs ordered & +1.1\% / +0.8\% & $-$0.8\% / +0.6\% & not reproduced on Adult; reproduced strongly on synthetic (+30--46\%) \\
+Feature combinations help (\texttt{cmax} 1$\rightarrow$2) & $-$1.86\% & Ordered: 0.2734 $\rightarrow$ 0.2733 ($\approx$0\%); Plain: $-$0.25\% & no measurable effect on Adult \\
+More permutations help slightly & $-$0.19\% ($s = 3$) & four permutations averaged: +1 to +2\% worse & not comparable; different scheme \\
+\midrule
+\textbf{Amazon:} CatBoost log loss / zero-one & 0.139 / 0.044 & 0.1478 / 0.0495 & worse; no tuning, 64\% of rows for training \\
+\textbf{Amazon:} Plain vs Ordered & $-$0.6\% / $-$1.5\% & $-$0.9 to $-$1.6\% / $-$2.4 to $-$4.0\% (12/12 pairs Plain better) & \textbf{reproduced} \\
+\textbf{Amazon:} greedy TS vs ordered & +40\% / +32\% & +72\% / +15\% (base-rate prior) & \textbf{reproduced}; larger log-loss harm \\
+\textbf{Amazon:} holdout TS vs ordered & +8.3\% / +8.3\% & +2.1\% / $-$1.6\% & direction on log loss only; smaller \\
+\textbf{Amazon:} leave-one-out TS vs ordered & +4.5\% / +5.6\% & +312\% / +7.6\% & direction reproduced; magnitude depends on the model \\
+\textbf{Amazon:} combinations matter & up to 11.3\% & removing them: +10.6\% log loss & \textbf{reproduced} \\
+\end{longtable}
+}
+
+\vspace{0.4em}
+
+\textbf{Setup differences behind the discrepancies.} Four differences account for most of the
+rows that did not reproduce. The paper tuned its hyperparameters and used a 4/5--1/5 split,
+while I did no tuning and used the official Adult test file with an 80/20 train/validation
+split. The paper compared target-statistic types inside CatBoost, with feature combinations
+active; I fed them to a single HistGradientBoosting model, which is why leave-one-out
+collapses so much further here. My ordered encoder uses one permutation, or four averaged,
+where CatBoost uses $s$ permutations across trees. My figures are means over three seeds;
+the paper does not state how it averaged over runs.
+
+% ===========================================================================
+\section{Full result tables}
+\label{app:tables}
+
+All entries are means $\pm$ the run-to-run standard deviation over seeds 42, 43 and 44.
+The standard deviation is reported as a description of spread, not as a confidence interval.
+
+\subsection{Target-statistic variants on Adult}
+\label{app:adult-results}
+
+Same \texttt{HistGradientBoostingClassifier} for every row, 300 fixed iterations. The last
+column is the number of training rows available to fit the model, which is where holdout
+loses ground.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Adult: all six target-statistic variants at both priors.}
+\label{tab:adultvar}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Prior & Variant & Test AUC & Test log loss & Test 0--1 & Train (resub.) AUC & Rows \\
+\midrule
+0.5 & greedy & 0.9265 $\pm$ 0.0004 & 0.2778 $\pm$ 0.0007 & 0.1288 & 0.9568 & 26,048 \\
+0.5 & holdout & 0.9224 $\pm$ 0.0014 & 0.2874 $\pm$ 0.0035 & 0.1316 & 0.9717 & 13,024 \\
+0.5 & leave-one-out & 0.4098 $\pm$ 0.0732 & 3.8293 $\pm$ 0.0427 & 0.2368 & 1.0000 & 26,048 \\
+0.5 & out-of-fold & 0.9263 $\pm$ 0.0003 & 0.2784 $\pm$ 0.0008 & 0.1297 & 0.9603 & 26,048 \\
+0.5 & ordered & 0.9257 $\pm$ 0.0008 & 0.2801 $\pm$ 0.0018 & 0.1281 & 0.9661 & 26,048 \\
+0.5 & ordered $\times$4 & 0.9256 $\pm$ 0.0003 & 0.2799 $\pm$ 0.0002 & 0.1300 & 0.9675 & 26,048 \\
+\midrule
+base rate & greedy & 0.9264 $\pm$ 0.0004 & 0.2781 $\pm$ 0.0007 & 0.1284 & 0.9566 & 26,048 \\
+base rate & holdout & 0.9220 $\pm$ 0.0013 & 0.2880 $\pm$ 0.0032 & 0.1320 & 0.9715 & 13,024 \\
+base rate & leave-one-out & 0.3858 $\pm$ 0.0083 & 3.8359 $\pm$ 0.0043 & 0.2362 & 1.0000 & 26,048 \\
+base rate & out-of-fold & 0.9263 $\pm$ 0.0001 & 0.2785 $\pm$ 0.0004 & 0.1301 & 0.9601 & 26,048 \\
+base rate & ordered & 0.9258 $\pm$ 0.0008 & 0.2799 $\pm$ 0.0016 & 0.1291 & 0.9661 & 26,048 \\
+base rate & ordered $\times$4 & 0.9254 $\pm$ 0.0013 & 0.2807 $\pm$ 0.0031 & 0.1296 & 0.9670 & 26,048 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two things to read off this table. Leave-one-out reaches a perfect training AUC of 1.0000
+and a test AUC below chance, which is the signature of the mechanism in~\apx{app:loo-example}. And changing
+the prior moves nothing on Adult, whose base rate of 0.241 is not far from 0.5 relative to
+the number of rows behind each level.
+
+\subsection{Target-statistic variants on Amazon}
+\label{app:amazon-results}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Amazon Employee Access: all six target-statistic variants at both priors.}
+\label{tab:amazonvar}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Prior & Variant & Test AUC & Test log loss & Test 0--1 & Train (resub.) AUC & Rows \\
+\midrule
+0.5 & greedy & 0.7725 $\pm$ 0.0092 & 0.2998 $\pm$ 0.0095 & 0.0904 & 0.9990 & 20,972 \\
+0.5 & holdout & 0.8246 $\pm$ 0.0022 & 0.1734 $\pm$ 0.0015 & 0.0519 & 0.9931 & 10,486 \\
+0.5 & leave-one-out & 0.6116 $\pm$ 0.0071 & 0.7161 $\pm$ 0.0361 & 0.0584 & 1.0000 & 20,972 \\
+0.5 & out-of-fold & 0.8120 $\pm$ 0.0047 & 0.1766 $\pm$ 0.0029 & 0.0544 & 0.9847 & 20,972 \\
+0.5 & ordered & 0.7851 $\pm$ 0.0074 & 0.1915 $\pm$ 0.0026 & 0.0560 & 0.9843 & 20,972 \\
+0.5 & ordered $\times$4 & 0.7687 $\pm$ 0.0003 & 0.2018 $\pm$ 0.0033 & 0.0545 & 0.9871 & 20,972 \\
+\midrule
+base rate & greedy & 0.8263 $\pm$ 0.0040 & 0.2933 $\pm$ 0.0011 & 0.0627 & 0.9996 & 20,972 \\
+base rate & holdout & 0.8383 $\pm$ 0.0012 & 0.1738 $\pm$ 0.0021 & 0.0538 & 0.9931 & 10,486 \\
+base rate & leave-one-out & 0.5970 $\pm$ 0.0224 & 0.7022 $\pm$ 0.0218 & 0.0588 & 1.0000 & 20,972 \\
+base rate & out-of-fold & 0.8441 $\pm$ 0.0038 & 0.1677 $\pm$ 0.0019 & 0.0529 & 0.9853 & 20,972 \\
+base rate & ordered & 0.8384 $\pm$ 0.0019 & 0.1703 $\pm$ 0.0032 & 0.0547 & 0.9836 & 20,972 \\
+base rate & ordered $\times$4 & 0.8451 $\pm$ 0.0038 & 0.1734 $\pm$ 0.0007 & 0.0566 & 0.9910 & 20,972 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is where the prior matters. Moving $p$ from 0.5 to the base rate of 0.942 gains
+0.053 AUC for ordered encoding and 0.032 for out-of-fold, and greedy encoding gains 0.054
+while its log loss stays near 0.29 --- it ranks better but remains badly calibrated, which
+is the distinction Section~2 draws between the two metrics. Greedy's training AUC of 0.9996
+against a test AUC of 0.8263 is the leak showing on real data.
+
+\subsection{Paper Table 4 analogue, all settings}
+\label{app:table4-comparison}
+
+Change in log loss / zero-one loss relative to ordered target statistics, as the mean of
+per-seed ratios. Positive means worse than ordered.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Every target-statistic variant against ordered encoding, at both priors.}
+\label{tab:table4}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Setting & Prior & Greedy & Holdout & Leave-one-out & Out-of-fold & Ordered $\times$4 \\
+\midrule
+Adult & 0.5 & $-$0.8 / +0.6 & +2.6 / +2.8 & +1267 / +85 & $-$0.6 / +1.3 & $-$0.1 / +1.5 \\
+Adult & base rate & $-$0.6 / $-$0.6 & +2.9 / +2.3 & +1271 / +83 & $-$0.5 / +0.7 & +0.3 / +0.4 \\
+Amazon & 0.5 & +56.6 / +61.4 & $-$9.4 / $-$7.3 & +274 / +4.3 & $-$7.8 / $-$3.0 & +5.4 / $-$2.7 \\
+Amazon & base rate & +72.3 / +14.7 & +2.1 / $-$1.6 & +312 / +7.6 & $-$1.5 / $-$3.2 & +1.9 / +3.6 \\
+Synthetic baseline & 0.5 & +29.8 / +16.9 & +4.7 / +7.1 & +72.4 / +20.1 & +0.5 / +2.0 & +2.4 / +3.2 \\
+Synthetic baseline & base rate & +34.8 / +18.4 & +5.2 / +7.2 & +128 / +44.0 & +0.7 / +1.1 & +2.3 / +4.1 \\
+Rarity, 8{,}000 levels & 0.5 & +45.8 / +14.7 & +5.2 / +4.7 & +48.4 / +12.2 & +1.1 / $-$0.7 & +1.1 / +0.5 \\
+Rarity, 8{,}000 levels & base rate & +50.6 / +14.7 & +4.8 / +5.4 & +53.5 / +18.3 & +0.5 / +1.6 & +0.5 / $-$0.2 \\
+Noise 20\% & 0.5 & +29.8 / +22.9 & +4.3 / +10.4 & +71.5 / +28.0 & +0.2 / +0.5 & +1.0 / +1.2 \\
+Noise 20\% & base rate & +34.0 / +25.1 & +4.0 / +10.3 & +84.2 / +33.4 & +0.1 / +1.2 & +1.2 / +3.4 \\
+Noise 40\% & 0.5 & +26.4 / +3.2 & +1.5 / +1.9 & +36.7 / +8.7 & +0.1 / +0.1 & +0.0 / $-$1.5 \\
+Noise 40\% & base rate & +28.4 / +4.7 & +2.3 / +4.0 & +56.5 / +7.9 & +0.9 / +1.0 & +1.6 / +3.0 \\
+Unseen 30\% & 0.5 & +30.6 / +16.3 & +4.8 / +6.6 & +48.0 / +14.6 & +0.5 / +2.0 & +2.3 / +2.8 \\
+Unseen 30\% & base rate & +34.5 / +15.3 & +4.8 / +5.9 & +84.2 / +28.1 & +0.2 / +0.8 & +1.6 / +2.9 \\
+Null check & 0.5 & +189.8 / $-$0.0 & +2.3 / $-$0.1 & $-$0.4 / $-$0.7 & $-$0.6 / +0.4 & +1.8 / +0.5 \\
+Null check & base rate & +189.2 / $-$0.2 & +2.2 / $-$0.8 & $-$0.5 / $-$1.5 & $-$0.6 / $-$0.3 & +1.5 / +0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For comparison, the paper reports on Adult: greedy $+1.1 / +0.8$, holdout $+2.1 / +2.0$,
+leave-one-out $+5.5 / +3.7$; and on Amazon: greedy $+40 / +32$, holdout $+8.3 / +8.3$,
+leave-one-out $+4.5 / +5.6$. The out-of-fold column is the one that supports
+Section~6.7: across all sixteen rows it never moves more than 1.5\% from ordered encoding
+in log loss, and in nine of them it is slightly better.
+
+\subsection{Plain versus Ordered boosting, every configuration}
+\label{app:plain-ordered}
+
+Relative change of Plain against Ordered. Positive means Ordered is better. ``ctr1'' sets
+\texttt{max\_ctr\_complexity} to 1, disabling feature combinations; ``early'' uses
+validation-selected stopping and ``fixed'' a 500-iteration budget.
+
+{\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{@{}lllcrrr@{}}
+\caption{Plain versus Ordered boosting across all eight settings, with per-seed values.}
+\label{tab:pvofull} \\
+\toprule
+Setting & CTR & Stopping & $\Delta$ log loss \% per seed & Mean & Mean $\Delta$ 0--1 \% & Time O/P \\
+\midrule
+\endfirsthead
+\toprule
+Setting & CTR & Stopping & $\Delta$ log loss \% per seed & Mean & Mean $\Delta$ 0--1 \% & Time O/P \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r@{}}{\footnotesize\emph{continued on the next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Adult & default & early & +1.3 / +1.8 / +0.8 & +1.30 & +0.98 & 2.96$\times$ \\
+Adult & default & fixed & +1.4 / +1.7 / +0.4 & +1.15 & +0.90 & 2.06$\times$ \\
+Adult & ctr1 & early & +1.7 / +1.6 / +1.2 & +1.49 & +1.56 & 3.61$\times$ \\
+Adult & ctr1 & fixed & +1.5 / +1.6 / +1.2 & +1.42 & +2.69 & 2.36$\times$ \\
+\midrule
+Amazon & default & early & $-$0.7 / $-$1.4 / $-$2.5 & $-$1.56 & $-$3.73 & 2.05$\times$ \\
+Amazon & default & fixed & $-$0.1 / $-$0.7 / $-$2.4 & $-$1.08 & $-$2.44 & 1.61$\times$ \\
+Amazon & ctr1 & early & $-$1.2 / $-$0.5 / $-$0.9 & $-$0.88 & $-$3.32 & 1.50$\times$ \\
+Amazon & ctr1 & fixed & $-$1.1 / $-$2.0 / $-$0.9 & $-$1.35 & $-$4.04 & 1.65$\times$ \\
+\midrule
+Baseline & default & early & $-$1.5 / $-$1.2 / $-$1.5 & $-$1.41 & $-$0.11 & 1.36$\times$ \\
+Baseline & default & fixed & +0.5 / +0.5 / $-$0.5 & +0.15 & +1.51 & 1.27$\times$ \\
+Baseline & ctr1 & early & $-$0.7 / $-$1.1 / $-$1.5 & $-$1.08 & $-$0.48 & 1.92$\times$ \\
+Baseline & ctr1 & fixed & $-$0.2 / $-$0.2 / $-$0.2 & $-$0.19 & +0.55 & 1.32$\times$ \\
+\midrule
+Rarity 8{,}000 & default & early & $-$0.3 / $-$0.6 / $-$1.1 & $-$0.65 & $-$0.74 & 1.93$\times$ \\
+Rarity 8{,}000 & default & fixed & +1.4 / +1.5 / +0.2 & +1.03 & +1.09 & 1.29$\times$ \\
+Rarity 8{,}000 & ctr1 & early & $-$0.6 / $-$0.8 / $-$1.6 & $-$0.99 & $-$0.81 & 1.77$\times$ \\
+Rarity 8{,}000 & ctr1 & fixed & +0.8 / +1.4 / $-$0.1 & +0.68 & +1.58 & 1.17$\times$ \\
+\midrule
+Noise 20\% & default & early & $-$4.9 / $-$3.0 / $-$5.3 & $-$4.41 & $-$1.16 & 1.28$\times$ \\
+Noise 20\% & default & fixed & $-$3.1 / $-$3.5 / $-$4.6 & $-$3.75 & $-$0.42 & 1.24$\times$ \\
+Noise 20\% & ctr1 & early & $-$3.2 / $-$3.6 / $-$5.0 & $-$3.94 & $-$0.29 & 1.96$\times$ \\
+Noise 20\% & ctr1 & fixed & $-$3.2 / $-$2.3 / $-$4.2 & $-$3.22 & +1.89 & 1.35$\times$ \\
+\midrule
+Noise 40\% & default & early & $-$0.1 / $-$0.1 / $-$2.2 & $-$0.76 & $-$1.89 & 1.03$\times$ \\
+Noise 40\% & default & fixed & +0.2 / +0.0 / $-$1.1 & $-$0.29 & +5.04 & 1.28$\times$ \\
+Noise 40\% & ctr1 & early & +0.7 / $-$0.8 / $-$1.3 & $-$0.48 & $-$3.00 & 1.60$\times$ \\
+Noise 40\% & ctr1 & fixed & +0.5 / +0.2 / $-$1.2 & $-$0.17 & +3.20 & 1.31$\times$ \\
+\midrule
+Unseen 30\% & default & early & $-$0.7 / $-$0.8 / $-$0.8 & $-$0.78 & +0.41 & 1.38$\times$ \\
+Unseen 30\% & default & fixed & +1.4 / +0.9 / +0.4 & +0.86 & +2.53 & 1.38$\times$ \\
+Unseen 30\% & ctr1 & early & $-$0.4 / $-$0.8 / $-$1.0 & $-$0.74 & $-$0.46 & 2.02$\times$ \\
+Unseen 30\% & ctr1 & fixed & +0.1 / +0.0 / +0.2 & +0.14 & +2.12 & 1.31$\times$ \\
+\midrule
+Null check & default & early & +0.0 / +0.1 / $-$0.0 & +0.02 & $-$0.49 & 0.85$\times$ \\
+Null check & default & fixed & +2.1 / +1.5 / +1.2 & +1.58 & +0.75 & 1.34$\times$ \\
+Null check & ctr1 & early & $-$0.0 / $-$0.0 / $-$0.0 & $-$0.01 & +1.07 & 1.46$\times$ \\
+Null check & ctr1 & fixed & +1.1 / +1.3 / +1.5 & +1.31 & +1.34 & 1.34$\times$ \\
+\end{longtable}
+}
+
+\vspace{0.4em}
+
+The Adult block is positive in all twelve per-seed entries and the Amazon block negative in
+all twelve, which is the claim made in Section~6.3. The per-seed spread is wider than the
+configuration means quoted there: individual Adult seeds range from $+0.4$ to $+1.8$, and
+individual Amazon seeds from $-0.1$ to $-2.5$. The paper reports $+1.1 / -0.1$ on Adult and
+$-0.6 / -1.5$ on Amazon.
+
+% Placed inline rather than as a float, so it cannot drift to a page of its own.
+\begin{center}
+\includegraphics[width=0.62\linewidth]{plain_vs_ordered.png}
+
+\vspace{4pt}
+\refstepcounter{figure}\label{fig:pvo}%
+\begin{minipage}{0.90\linewidth}
+\footnotesize \textbf{Figure~\thefigure:} Relative difference in test log loss for Plain
+versus Ordered boosting, encoding settings held fixed. Positive values favor Ordered; means
+with standard deviations over three seeds. Orange diamonds are the paper's Table~3 values;
+the six synthetic settings are not in the paper and have no diamond.
+\end{minipage}
+\end{center}
+\vspace{0.4em}
+
+\subsection{Rarity subgroups on Amazon}
+\label{app:rarity}
+
+Test AUC by how often each row's \texttt{RESOURCE} level appeared in training.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Amazon test AUC by \texttt{RESOURCE} training frequency; base-rate prior.}
+\label{tab:rarity}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Frequent ($\approx$2,970) & Rare, 1--10 ($\approx$2,558) & Unseen ($\approx$1,027) \\
+\midrule
+CatBoost Ordered & 0.8668 & 0.9071 & 0.8536 \\
+CatBoost Plain & 0.8684 & 0.9103 & 0.8490 \\
+Out-of-fold + HGB & 0.8316 & 0.8647 & 0.8198 \\
+Ordered + HGB & 0.8218 & 0.8628 & 0.8183 \\
+Greedy + HGB & 0.8237 & 0.8407 & 0.8332 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One caveat worth stating plainly: by AUC, rare rows are not harder than frequent ones here,
+unlike on synthetic data. Grouping uses one column, while the other eight columns and
+CatBoost's feature combinations still carry signal, so ``rare \texttt{RESOURCE}'' does not
+mean ``rare row''. The leakage effect in Section~6.2 shows in log loss, where greedy scores
+0.362 on rare levels against 0.260 on frequent ones, not in AUC.
+
+% ===========================================================================
+\section{Related work}
+\label{app:related}
+
+\textbf{Pargent, Pfisterer, Thomas and Bischl (2022)} benchmark categorical encoding
+strategies across five learning algorithms, including lasso, random forest, gradient
+boosting, $k$-nearest neighbours and support vector machines. They find that regularized
+forms of target encoding consistently outperform indicator-style encodings such as one-hot
+and dummy coding on high-cardinality features, and that the regularization --- shrinking
+each level's estimate toward the global mean --- is what makes the difference. Their study
+does not separate the form the regularization takes. That is the gap Section~6.7 of this
+project speaks to: out-of-fold cross-fitting and the paper's ordering scheme are two
+different regularizations of the same statistic, and within the settings tested here they
+are indistinguishable. Their result and mine agree that the regularization matters and
+suggest that its particular form matters much less.
+
+\textbf{Morampudi, Padi, Dolabehera Kakitapelli and Surapani (2026)} examine how XGBoost,
+LightGBM and CatBoost degrade under label noise, across a set of OpenML benchmark datasets
+and several noise models. They report that which library wins depends on both the noise
+rate and the kind of noise, rather than one library being uniformly more robust. Section~6.5
+of this project adds a methodological caution to that line of work. At 40\% label noise I
+measured what looked like a clear CatBoost advantage, and most of it turned out to come from
+the fact that CatBoost chose its own iteration count on a validation split while the
+baseline ran a fixed budget. Under heavy label noise the stopping rule is doing much of the
+work that gets attributed to the algorithm, so noise-robustness comparisons need the
+stopping protocol matched before the ranking means anything.
+
+% ===========================================================================
+\section{Limitations}
+\label{app:limitations}
+
+\begin{enumerate}
+  \item \textbf{Three seeds, no significance tests.} Every figure is a mean over seeds 42,
+  43 and 44, and $\pm$ is the run-to-run standard deviation, not a confidence interval.
+  Differences smaller than roughly 0.002 AUC on Adult should not be read as real.
+
+  \item \textbf{No tuning for any method.} The paper tuned its hyperparameters; I used
+  fixed settings throughout. This keeps the encoder comparison clean, because every encoder
+  faces the same model, but it means the absolute numbers understate what any of these
+  methods can do, CatBoost included.
+
+  \item \textbf{The CatBoost comparison is confounded.} CatBoost differs from the
+  HistGradientBoosting pipelines in tree structure, bootstrap scheme and regularization as
+  well as in encoding and boosting. Where CatBoost is set against an HGB pipeline it is a
+  system reference, not a controlled comparison, and no single component can be credited.
+  The Plain-versus-Ordered comparison inside CatBoost does not have this problem.
+
+  \item \textbf{Adult cannot test the paper's central claim.} Its categorical columns have
+  2--42 levels with thousands of rows each, and no test row carries a level unseen in
+  training. Both conditions leakage needs are absent, so the Adult null is a property of the
+  dataset rather than evidence against the paper.
+
+  \item \textbf{Two real datasets; the paper uses eight.} The rarity conclusions rest on
+  Amazon and on synthetic data. Amazon has no labelled official test set, so I used a fixed
+  stratified 20\% split, and CatBoost there is untuned and trained on 64\% of the rows, so
+  its absolute numbers trail the paper's.
+
+  \item \textbf{One synthetic generator.} Effects are independent and the link is logistic,
+  which is friendlier than real data. Its base rate of about 0.43 also sits close to 0.5,
+  which is why the prior experiment is uninformative there and the Amazon result carries
+  that conclusion alone.
+
+  \item \textbf{Rarity subgroups use one column.} The Amazon subgroups are defined by
+  \texttt{RESOURCE} frequency only, while eight other columns still carry signal, so a rare
+  \texttt{RESOURCE} value does not make the whole row rare.
+
+  \item \textbf{One permutation for ordered encoding.} CatBoost uses several permutations
+  across trees; my ordered encoder uses one, with a four-permutation average reported
+  separately. The two schemes are not equivalent, which is why the ``more permutations help''
+  row of the scorecard is marked not comparable.
+\end{enumerate}
+
+% ===========================================================================
+\section{Reproducibility}
+\label{app:repro}
+
+\subsection{Fixed settings}
+\label{app:fixed-settings}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Hyperparameters, frozen before any test-set evaluation.}
+\label{tab:config}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{12.3cm}@{}}
+\toprule
+Component & Setting \\
+\midrule
+HistGradientBoosting & 300 iterations, learning rate 0.05, 31 leaves, min 20 samples per leaf, L2 0.0 \\
+CatBoost & 1000 iterations, learning rate 0.05, depth 6, \texttt{l2\_leaf\_reg} 3,
+\texttt{od\_wait} 50, \texttt{use\_best\_model} \\
+CatBoost fixed-budget run & 500 iterations, no early stopping \\
+Encoders & prior weight $a = 10$; prior $p \in \{0.5,\ \text{training base rate}\}$;
+5 folds for out-of-fold; 1 and 4 permutations for ordered \\
+Seeds & 42, 43, 44 \\
+Adult & official UCI train and test files; 80/20 train/validation split of the training file \\
+Amazon & fixed stratified 20\% test split, split seed 2018; rare threshold 10 \\
+Synthetic & 10,000 / 5,000 / 5,000; 1,000 Zipf levels ($s = 1.0$); nuisance column of
+2,000 levels; baseline label noise 0.05 \\
+Sweeps & rarity $\in \{50, 500, 2000, 8000\}$ levels; noise $\in \{0, 0.1, 0.2, 0.3, 0.4\}$;
+unseen fraction $\in \{0, 0.1, 0.3, 0.5\}$ \\
+Null check & 8,000 levels, uniform ($s = 0$), labels independent of all features \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Label-noise audit}
+\label{app:noise-audit}
+
+Noise is applied by flipping training and validation labels independently with the given
+probability; test labels are never touched. Clean-validation variants flip training labels
+only. Within each seed, every method receives byte-identical label vectors: the run records
+one SHA-256 hash of \texttt{y\_train} and \texttt{y\_val} per (dataset, point, seed) and
+asserts that all methods share it. The flipped rows at each noise level are a subset of
+those flipped at every higher level, so the comparison across the sweep is nested rather
+than independent. All four runs report \texttt{label audit: passed}.
+
+\subsection{Cost and verification}
+\label{app:verification}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Run time and memory. Apple M5, 10 logical CPUs, 16 GB RAM, no GPU.}
+\label{tab:cost}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Run & Datasets & Time & Peak RSS \\
+\midrule
+Ablation & Adult, synthetic & 10.8 min & 597 MB \\
+Ablation & Amazon & 3.6 min & 627 MB \\
+Encoder variants & Adult, synthetic & 5.0 min & 216 MB \\
+Encoder variants & Amazon & 0.7 min & 203 MB \\
+\midrule
+\multicolumn{2}{l}{Whole final suite} & $\approx$20 min & $<$ 0.7 GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The test suite is 52 tests, passing in 1.37 s. It covers the properties the encoders are
+supposed to have rather than their outputs: that an out-of-fold held-out fold is invariant
+to its own labels, that unseen categories receive the prior, and that the inference-time
+mapping differs from the training encoding. The whole suite is reproduced by a single
+\texttt{run.sh}, with library versions pinned in \texttt{requirements.lock.txt}. Re-running
+the revised code under the checkpoint's original settings reproduces the checkpoint numbers
+exactly.
+\end{document}

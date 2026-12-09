@@ -1,0 +1,245 @@
+{
+  "command": "scripts/run_encoder_variants.py --config configs/final.yaml --out results/final --datasets amazon",
+  "config_path": "configs/final.yaml",
+  "config": {
+    "mode": "final",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "val_size": 0.2,
+    "encoder": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1
+    },
+    "hgb": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    },
+    "catboost": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "synthetic": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "n_train": 10000,
+      "n_val": 5000,
+      "n_test": 5000,
+      "rare_max_count": 10,
+      "baseline": {
+        "n_levels": 1000,
+        "zipf_s": 1.0,
+        "cat_effect_sd": 1.5,
+        "num_coef": 1.0,
+        "intercept": -0.5,
+        "label_noise": 0.05,
+        "unseen_frac": 0.0,
+        "noise_cat_levels": 2000
+      },
+      "sweeps": {
+        "rarity": {
+          "param": "n_levels",
+          "values": [
+            50,
+            500,
+            2000,
+            8000
+          ]
+        },
+        "noise": {
+          "param": "label_noise",
+          "values": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4
+          ]
+        },
+        "unseen": {
+          "param": "unseen_frac",
+          "values": [
+            0.0,
+            0.1,
+            0.3,
+            0.5
+          ]
+        }
+      },
+      "null_check": {
+        "n_levels": 8000,
+        "zipf_s": 0.0,
+        "cat_effect_sd": 0.0,
+        "num_coef": 0.0,
+        "intercept": 0.0,
+        "label_noise": 0.0,
+        "unseen_frac": 0.0,
+        "noise_cat_levels": 2000
+      },
+      "catboost": {
+        "iterations": 500,
+        "learning_rate": 0.08,
+        "depth": 6,
+        "l2_leaf_reg": 3,
+        "boosting_type": "Ordered",
+        "thread_count": 4,
+        "od_type": "Iter",
+        "od_wait": 50,
+        "use_best_model": true
+      },
+      "smoothing_sensitivity": {
+        "enabled": true,
+        "values": [
+          0,
+          1,
+          10,
+          100,
+          1000
+        ]
+      }
+    },
+    "final_points": {
+      "baseline": {},
+      "rarity_8000": {
+        "n_levels": 8000
+      },
+      "noise_0.2": {
+        "label_noise": 0.2
+      },
+      "noise_0.4": {
+        "label_noise": 0.4
+      },
+      "unseen_0.3": {
+        "unseen_frac": 0.3
+      },
+      "null_check": "null_check"
+    },
+    "ablation": {
+      "catboost_boosting": [
+        "Plain",
+        "Ordered"
+      ],
+      "catboost_ctr": {
+        "default": {},
+        "ctr1": {
+          "max_ctr_complexity": 1
+        }
+      },
+      "catboost_stopping": [
+        "early",
+        "fixed"
+      ],
+      "hgb_methods": [
+        "naive_te",
+        "oof_te",
+        "ordered_te"
+      ],
+      "hgb_val_select": {
+        "adult": {
+          "max_iter": 1000,
+          "learning_rate": 0.05
+        },
+        "synthetic": {
+          "max_iter": 500,
+          "learning_rate": 0.08
+        },
+        "amazon": {
+          "max_iter": 1000,
+          "learning_rate": 0.05
+        }
+      }
+    },
+    "encoder_variants": {
+      "variants": [
+        {
+          "name": "naive_te",
+          "encoder": "naive_te"
+        },
+        {
+          "name": "holdout_te",
+          "encoder": "holdout_te"
+        },
+        {
+          "name": "loo_te",
+          "encoder": "loo_te"
+        },
+        {
+          "name": "oof_te",
+          "encoder": "oof_te"
+        },
+        {
+          "name": "ordered_te",
+          "encoder": "ordered_te"
+        },
+        {
+          "name": "ordered_te_x4",
+          "encoder": "ordered_te",
+          "ordered_permutations": 4
+        }
+      ],
+      "priors": [
+        0.5,
+        "base_rate"
+      ],
+      "holdout_frac": 0.5
+    },
+    "amazon": {
+      "test_size": 0.2,
+      "test_seed": 2018,
+      "group_col": "RESOURCE",
+      "rare_max_count": 10
+    }
+  },
+  "datasets": [
+    "amazon"
+  ],
+  "finished": "2026-11-22T13:41:27-0500",
+  "runtime_s": 42.46233820915222,
+  "peak_rss_mb": 202.9,
+  "env": {
+    "python": "3.12.16",
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "scikit-learn": "1.9.1",
+      "catboost": "1.2.10",
+      "matplotlib": "3.11.2",
+      "seaborn": "0.13.2",
+      "pytest": "9.2.0",
+      "PyYAML": "6.0.3"
+    },
+    "hardware": {
+      "cpu": "Apple M5",
+      "logical_cpus": 10,
+      "ram_gb": 16.0,
+      "gpu_used": false
+    }
+  },
+  "label_audit": "passed: one y_train hash per (dataset, point, seed) across all variants",
+  "notes": [
+    "all variants use the checkpoint HGB (fixed 300 iterations, no validation use)",
+    "holdout_te: model fitted on the non-statistics half only (n_model_fit_rows in runs)",
+    "loo_te leaks the own label by construction (paper Sec. 3.2)",
+    "ordered_te_x4 averages encodings over 4 permutations (not CatBoost's per-tree permutation scheme)",
+    "prior base_rate = training-label mean, resolved per fit (resolved_prior in runs)"
+  ]
+}

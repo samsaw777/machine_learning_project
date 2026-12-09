@@ -1,0 +1,530 @@
+[
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "naive_te",
+    "encoder": "naive_te",
+    "prior": "0.5",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.5,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 146,
+      "MGR_ID": 150,
+      "ROLE_ROLLUP_1": 84,
+      "ROLE_ROLLUP_2": 103,
+      "ROLE_DEPTNAME": 225,
+      "ROLE_TITLE": 143,
+      "ROLE_FAMILY_DESC": 156,
+      "ROLE_FAMILY": 55,
+      "ROLE_CODE": 143
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.04645300004631281,
+      "encode_transform_s": {
+        "train_infer": 0.022868541011121124,
+        "val": 0.00682741601485759,
+        "test": 0.007652000000234693
+      },
+      "model_fit_s": 0.11067591601749882,
+      "predict_s": {
+        "train_infer": 0.00462945899926126,
+        "val": 0.001387791009619832,
+        "test": 0.0032725839992053807
+      }
+    },
+    "encoder_cfg": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "holdout_te",
+    "encoder": "holdout_te",
+    "prior": "0.5",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.5,
+    "n_model_fit_rows": 10486,
+    "distinct_train_encodings": {
+      "RESOURCE": 98,
+      "MGR_ID": 79,
+      "ROLE_ROLLUP_1": 74,
+      "ROLE_ROLLUP_2": 90,
+      "ROLE_DEPTNAME": 160,
+      "ROLE_TITLE": 114,
+      "ROLE_FAMILY_DESC": 102,
+      "ROLE_FAMILY": 50,
+      "ROLE_CODE": 114
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.04515275004087016,
+      "encode_transform_s": {
+        "train_infer": 0.023079457983840257,
+        "val": 0.00615974998800084,
+        "test": 0.00724574999185279
+      },
+      "model_fit_s": 0.26195508398814127,
+      "predict_s": {
+        "train_infer": 0.0047365829814225435,
+        "val": 0.0013141669915057719,
+        "test": 0.001489542017225176
+      }
+    },
+    "encoder_cfg": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "loo_te",
+    "encoder": "loo_te",
+    "prior": "0.5",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.5,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 202,
+      "MGR_ID": 172,
+      "ROLE_ROLLUP_1": 140,
+      "ROLE_ROLLUP_2": 173,
+      "ROLE_DEPTNAME": 326,
+      "ROLE_TITLE": 220,
+      "ROLE_FAMILY_DESC": 198,
+      "ROLE_FAMILY": 93,
+      "ROLE_CODE": 220
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0753072919906117,
+      "encode_transform_s": {
+        "train_infer": 0.022304832993540913,
+        "val": 0.006048916955478489,
+        "test": 0.007859166013076901
+      },
+      "model_fit_s": 0.14211887499550357,
+      "predict_s": {
+        "train_infer": 0.00284866604488343,
+        "val": 0.0011027909931726754,
+        "test": 0.0011964159784838557
+      }
+    },
+    "encoder_cfg": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "oof_te",
+    "encoder": "oof_te",
+    "prior": "0.5",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.5,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 310,
+      "MGR_ID": 199,
+      "ROLE_ROLLUP_1": 249,
+      "ROLE_ROLLUP_2": 321,
+      "ROLE_DEPTNAME": 524,
+      "ROLE_TITLE": 384,
+      "ROLE_FAMILY_DESC": 347,
+      "ROLE_FAMILY": 207,
+      "ROLE_CODE": 384
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.12111033295514062,
+      "encode_transform_s": {
+        "train_infer": 0.023637791979126632,
+        "val": 0.00683058297727257,
+        "test": 0.008672292053233832
+      },
+      "model_fit_s": 0.2662801669794135,
+      "predict_s": {
+        "train_infer": 0.007194790989160538,
+        "val": 0.003488624992314726,
+        "test": 0.003222875006031245
+      }
+    },
+    "encoder_cfg": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "ordered_te",
+    "encoder": "ordered_te",
+    "prior": "0.5",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.5,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 1577,
+      "MGR_ID": 321,
+      "ROLE_ROLLUP_1": 14202,
+      "ROLE_ROLLUP_2": 10289,
+      "ROLE_DEPTNAME": 3407,
+      "ROLE_TITLE": 7841,
+      "ROLE_FAMILY_DESC": 6093,
+      "ROLE_FAMILY": 13108,
+      "ROLE_CODE": 7841
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.05344024999067187,
+      "encode_transform_s": {
+        "train_infer": 0.0241047500167042,
+        "val": 0.0071632080362178385,
+        "test": 0.009176374995149672
+      },
+      "model_fit_s": 0.09902691701427102,
+      "predict_s": {
+        "train_infer": 0.0036413330235518515,
+        "val": 0.0012405000161379576,
+        "test": 0.0014023340190760791
+      }
+    },
+    "encoder_cfg": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "ordered_te_x4",
+    "encoder": "ordered_te",
+    "prior": "0.5",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.5,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 10028,
+      "MGR_ID": 8741,
+      "ROLE_ROLLUP_1": 20897,
+      "ROLE_ROLLUP_2": 20851,
+      "ROLE_DEPTNAME": 20470,
+      "ROLE_TITLE": 20493,
+      "ROLE_FAMILY_DESC": 15814,
+      "ROLE_FAMILY": 20954,
+      "ROLE_CODE": 20493
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.09524804202374071,
+      "encode_transform_s": {
+        "train_infer": 0.024816624994855374,
+        "val": 0.00668799999402836,
+        "test": 0.0074780419818125665
+      },
+      "model_fit_s": 0.11546929203905165,
+      "predict_s": {
+        "train_infer": 0.0029848749982193112,
+        "val": 0.001081167021766305,
+        "test": 0.0012920409790240228
+      }
+    },
+    "encoder_cfg": {
+      "prior": 0.5,
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 4,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "naive_te",
+    "encoder": "naive_te",
+    "prior": "base_rate",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.9421132939156971,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 170,
+      "MGR_ID": 185,
+      "ROLE_ROLLUP_1": 93,
+      "ROLE_ROLLUP_2": 114,
+      "ROLE_DEPTNAME": 253,
+      "ROLE_TITLE": 153,
+      "ROLE_FAMILY_DESC": 173,
+      "ROLE_FAMILY": 55,
+      "ROLE_CODE": 153
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.0502062079613097,
+      "encode_transform_s": {
+        "train_infer": 0.024038000032305717,
+        "val": 0.00680970901157707,
+        "test": 0.007668291975278407
+      },
+      "model_fit_s": 0.10144612501608208,
+      "predict_s": {
+        "train_infer": 0.003248333989176899,
+        "val": 0.001130749995354563,
+        "test": 0.0011589169735088944
+      }
+    },
+    "encoder_cfg": {
+      "prior": "base_rate",
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "holdout_te",
+    "encoder": "holdout_te",
+    "prior": "base_rate",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.9421132939156971,
+    "n_model_fit_rows": 10486,
+    "distinct_train_encodings": {
+      "RESOURCE": 110,
+      "MGR_ID": 94,
+      "ROLE_ROLLUP_1": 78,
+      "ROLE_ROLLUP_2": 98,
+      "ROLE_DEPTNAME": 186,
+      "ROLE_TITLE": 121,
+      "ROLE_FAMILY_DESC": 114,
+      "ROLE_FAMILY": 52,
+      "ROLE_CODE": 121
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.045646540995221585,
+      "encode_transform_s": {
+        "train_infer": 0.028134291991591454,
+        "val": 0.0068019169848412275,
+        "test": 0.008209665946196765
+      },
+      "model_fit_s": 0.0926735419780016,
+      "predict_s": {
+        "train_infer": 0.003954040992539376,
+        "val": 0.0013845000066794455,
+        "test": 0.0014954579528421164
+      }
+    },
+    "encoder_cfg": {
+      "prior": "base_rate",
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "loo_te",
+    "encoder": "loo_te",
+    "prior": "base_rate",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.9421132939156971,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 237,
+      "MGR_ID": 220,
+      "ROLE_ROLLUP_1": 154,
+      "ROLE_ROLLUP_2": 194,
+      "ROLE_DEPTNAME": 392,
+      "ROLE_TITLE": 240,
+      "ROLE_FAMILY_DESC": 236,
+      "ROLE_FAMILY": 94,
+      "ROLE_CODE": 240
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.07639962498797104,
+      "encode_transform_s": {
+        "train_infer": 0.02375887503148988,
+        "val": 0.007860375044401735,
+        "test": 0.009191917022690177
+      },
+      "model_fit_s": 0.09552487498149276,
+      "predict_s": {
+        "train_infer": 0.004312791978009045,
+        "val": 0.0027891669888049364,
+        "test": 0.0010638749809004366
+      }
+    },
+    "encoder_cfg": {
+      "prior": "base_rate",
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "oof_te",
+    "encoder": "oof_te",
+    "prior": "base_rate",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.9421132939156971,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 372,
+      "MGR_ID": 255,
+      "ROLE_ROLLUP_1": 299,
+      "ROLE_ROLLUP_2": 383,
+      "ROLE_DEPTNAME": 664,
+      "ROLE_TITLE": 472,
+      "ROLE_FAMILY_DESC": 419,
+      "ROLE_FAMILY": 221,
+      "ROLE_CODE": 472
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.12360604194691405,
+      "encode_transform_s": {
+        "train_infer": 0.023366875015199184,
+        "val": 0.007386249955743551,
+        "test": 0.00771608401555568
+      },
+      "model_fit_s": 0.17215579201001674,
+      "predict_s": {
+        "train_infer": 0.003448417002800852,
+        "val": 0.0011380830546841025,
+        "test": 0.0013087500119581819
+      }
+    },
+    "encoder_cfg": {
+      "prior": "base_rate",
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "ordered_te",
+    "encoder": "ordered_te",
+    "prior": "base_rate",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.9421132939156971,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 2022,
+      "MGR_ID": 420,
+      "ROLE_ROLLUP_1": 16101,
+      "ROLE_ROLLUP_2": 13872,
+      "ROLE_DEPTNAME": 4961,
+      "ROLE_TITLE": 10624,
+      "ROLE_FAMILY_DESC": 7758,
+      "ROLE_FAMILY": 16621,
+      "ROLE_CODE": 10624
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.05397558299591765,
+      "encode_transform_s": {
+        "train_infer": 0.025002541951835155,
+        "val": 0.006383040978107601,
+        "test": 0.00839366699801758
+      },
+      "model_fit_s": 0.09879575000377372,
+      "predict_s": {
+        "train_infer": 0.003309834050014615,
+        "val": 0.0012117910082452,
+        "test": 0.0013899579644203186
+      }
+    },
+    "encoder_cfg": {
+      "prior": "base_rate",
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 1,
+      "holdout_frac": 0.5
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "ordered_te_x4",
+    "encoder": "ordered_te",
+    "prior": "base_rate",
+    "y_train_sha": "d3893d93caef6314",
+    "resolved_prior": 0.9421132939156971,
+    "n_model_fit_rows": 20972,
+    "distinct_train_encodings": {
+      "RESOURCE": 10555,
+      "MGR_ID": 9664,
+      "ROLE_ROLLUP_1": 20917,
+      "ROLE_ROLLUP_2": 20873,
+      "ROLE_DEPTNAME": 20604,
+      "ROLE_TITLE": 20575,
+      "ROLE_FAMILY_DESC": 16196,
+      "ROLE_FAMILY": 20956,
+      "ROLE_CODE": 20575
+    },
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.09735929098678753,
+      "encode_transform_s": {
+        "train_infer": 0.025877540989313275,
+        "val": 0.0066491669858805835,
+        "test": 0.007816916971933097
+      },
+      "model_fit_s": 0.13236241700360551,
+      "predict_s": {
+        "train_infer": 0.003111167054157704,
+        "val": 0.0011064999853260815,
+        "test": 0.0015729580190964043
+      }
+    },
+    "encoder_cfg": {
+      "prior": "base_rate",
+      "smoothing": 10,
+      "oof_folds": 5,
+      "ordered_permutations": 4,
+      "holdout_frac": 0.5
+    }
+  }
+]

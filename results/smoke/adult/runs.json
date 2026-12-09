@@ -1,0 +1,290 @@
+[
+  {
+    "seed": 42,
+    "method": "naive_te",
+    "n_train": 26048,
+    "n_val": 6513,
+    "n_test": 16281,
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.05534966697450727,
+      "encode_transform_s": {
+        "train_infer": 0.027447915985248983,
+        "val": 0.006966874992940575,
+        "test": 0.016751833987655118
+      },
+      "model_fit_s": 0.12696341599803418,
+      "predict_s": {
+        "train_infer": 0.005923999997321516,
+        "val": 0.0014930829929653555,
+        "test": 0.0033086250186897814
+      }
+    },
+    "model_params": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.05,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 30,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "features": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ]
+  },
+  {
+    "seed": 42,
+    "method": "oof_te",
+    "n_train": 26048,
+    "n_val": 6513,
+    "n_test": 16281,
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.12641916700522415,
+      "encode_transform_s": {
+        "train_infer": 0.02680866699665785,
+        "val": 0.007495291996747255,
+        "test": 0.017689375003101304
+      },
+      "model_fit_s": 0.11122600000817329,
+      "predict_s": {
+        "train_infer": 0.005548916989937425,
+        "val": 0.001447415997972712,
+        "test": 0.003959166002459824
+      }
+    },
+    "model_params": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.05,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 30,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "features": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ]
+  },
+  {
+    "seed": 42,
+    "method": "ordered_te",
+    "n_train": 26048,
+    "n_val": 6513,
+    "n_test": 16281,
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": 0.06247674999758601,
+      "encode_transform_s": {
+        "train_infer": 0.027481500001158565,
+        "val": 0.007207624992588535,
+        "test": 0.01760133300558664
+      },
+      "model_fit_s": 0.10971954200067557,
+      "predict_s": {
+        "train_infer": 0.00558087500394322,
+        "val": 0.0014415839978028089,
+        "test": 0.004218375019263476
+      }
+    },
+    "model_params": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.05,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 30,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "features": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ]
+  },
+  {
+    "seed": 42,
+    "method": "catboost",
+    "n_train": 26048,
+    "n_val": 6513,
+    "n_test": 16281,
+    "n_iter": 30,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 0.3004205409961287,
+      "predict_s": {
+        "train_infer": 0.013903665996622294,
+        "val": 0.004056416975799948,
+        "test": 0.008449750021100044
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 30,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 1,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    },
+    "features": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+# Smoke test for the final experiments: tiny budgets, one seed. NOT results.
+base_config: smoke.yaml
+mode: final_smoke
+final_points:
+  baseline: {}
+  null_check: null_check
+ablation:
+  catboost_boosting: [Plain, Ordered]
+  catboost_ctr:
+    default: {}
+    ctr1: {max_ctr_complexity: 1}
+  catboost_stopping: [early, fixed]
+  hgb_methods: [naive_te, oof_te, ordered_te]
+  hgb_val_select:
+    adult: {max_iter: 30, learning_rate: 0.05}
+    synthetic: {max_iter: 30, learning_rate: 0.08}
+    amazon: {max_iter: 30, learning_rate: 0.05}
+encoder_variants:
+  variants:
+    - {name: naive_te, encoder: naive_te}
+    - {name: holdout_te, encoder: holdout_te}
+    - {name: loo_te, encoder: loo_te}
+    - {name: oof_te, encoder: oof_te}
+    - {name: ordered_te, encoder: ordered_te}
+    - {name: ordered_te_x4, encoder: ordered_te, ordered_permutations: 4}
+  priors: [0.5, base_rate]
+  holdout_frac: 0.5
+
+# ---- Item 6: real high-cardinality data (Amazon Employee Access, in the paper's Tables 2-4) ----
+# No labelled official test set: a stratified 20% test split is drawn once (test_seed) and kept
+# fixed across seeds, like Adult's official test file; validation is redrawn per seed (val_size).
+# CatBoost uses the same settings as Adult (catboost block); HGB the same as everywhere.
+amazon:
+  test_size: 0.2
+  test_seed: 2018
+  group_col: RESOURCE      # subgroups by training count of the highest-cardinality column
+  rare_max_count: 10

@@ -1,0 +1,55 @@
+# Final-project experiments (items 1-3). Inherits every setting from the frozen checkpoint
+# config; only the blocks below are new. Fixed before running; no tuning on test.
+base_config: full.yaml
+mode: final
+
+# Synthetic scenario points shared by both new experiments (overrides of synthetic.baseline).
+# "null_check" uses synthetic.null_check instead of the baseline.
+final_points:
+  baseline: {}                  # n_levels 1000, noise 0.05, unseen 0
+  rarity_8000: {n_levels: 8000}
+  noise_0.2: {label_noise: 0.2}
+  noise_0.4: {label_noise: 0.4}
+  unseen_0.3: {unseen_frac: 0.3}
+  null_check: null_check
+
+# ---- Items 1 + 2: isolate ordered boosting and remove the stopping asymmetry -------------
+# CatBoost always computes ordered target statistics for categoricals; boosting_type only
+# switches the boosting scheme. Plain vs Ordered therefore isolates ordered BOOSTING with
+# ordered TS held fixed. ctr1 removes category combinations.
+ablation:
+  catboost_boosting: [Plain, Ordered]
+  catboost_ctr:
+    default: {}
+    ctr1: {max_ctr_complexity: 1}
+  catboost_stopping: [early, fixed]   # early = od on external val + use_best_model; fixed = all iterations
+  # HGB with the iteration count chosen on the SAME external validation split (min val log loss),
+  # same cap and learning rate as CatBoost on that dataset.
+  hgb_methods: [naive_te, oof_te, ordered_te]
+  hgb_val_select:
+    adult: {max_iter: 1000, learning_rate: 0.05}
+    synthetic: {max_iter: 500, learning_rate: 0.08}
+    amazon: {max_iter: 1000, learning_rate: 0.05}
+
+# ---- Item 3: the paper's target-statistic variants + prior / permutation choices ---------
+# All use the same HGB (fixed 300 iterations, as in the checkpoint) so only the encoder changes.
+encoder_variants:
+  variants:
+    - {name: naive_te, encoder: naive_te}          # paper: "greedy" TS
+    - {name: holdout_te, encoder: holdout_te}      # paper: holdout TS (model fit on the other half)
+    - {name: loo_te, encoder: loo_te}              # paper: leave-one-out TS
+    - {name: oof_te, encoder: oof_te}              # 5-fold cross-fitting
+    - {name: ordered_te, encoder: ordered_te}      # paper: ordered TS, one permutation
+    - {name: ordered_te_x4, encoder: ordered_te, ordered_permutations: 4}  # averaged over 4 permutations
+  priors: [0.5, base_rate]
+  holdout_frac: 0.5
+
+# ---- Item 6: real high-cardinality data (Amazon Employee Access, in the paper's Tables 2-4) ----
+# No labelled official test set: a stratified 20% test split is drawn once (test_seed) and kept
+# fixed across seeds, like Adult's official test file; validation is redrawn per seed (val_size).
+# CatBoost uses the same settings as Adult (catboost block); HGB the same as everywhere.
+amazon:
+  test_size: 0.2
+  test_seed: 2018
+  group_col: RESOURCE      # subgroups by training count of the highest-cardinality column
+  rare_max_count: 10

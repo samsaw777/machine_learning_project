@@ -1,0 +1,18 @@
+# Professor feedback 11/20 (major): does label noise enter the intended labels consistently?
+# Each noise level is run twice, identical except for the validation labels:
+#   *_noisyval : train AND validation labels flipped (what the Nov 22 results used)
+#   *_cleanval : ONLY training labels flipped; validation clean (what the proposal specified)
+# Training-label flips are the same rows in both (same random draws). Test labels always clean.
+# Methods that never read validation labels (HGB fixed 300) must give identical results in both.
+base_config: final.yaml
+mode: noise_check
+points_key: noise_check_points
+noise_check_points:
+  noise_0.1_noisyval: {label_noise: 0.1}
+  noise_0.1_cleanval: {label_noise: 0.1, noise_in_val: false}
+  noise_0.2_noisyval: {label_noise: 0.2}
+  noise_0.2_cleanval: {label_noise: 0.2, noise_in_val: false}
+  noise_0.3_noisyval: {label_noise: 0.3}
+  noise_0.3_cleanval: {label_noise: 0.3, noise_in_val: false}
+  noise_0.4_noisyval: {label_noise: 0.4}
+  noise_0.4_cleanval: {label_noise: 0.4, noise_in_val: false}

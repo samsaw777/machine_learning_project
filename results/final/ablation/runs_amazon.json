@@ -1,0 +1,3080 @@
+[
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Plain_default_early",
+    "boosting": "Plain",
+    "ctr": "default",
+    "stopping": "early",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 347,
+    "tree_count": 347,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 3.3969979159883223,
+      "predict_s": {
+        "train_infer": 0.015747500001452863,
+        "val": 0.004803915973752737,
+        "test": 0.0055010420037433505
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Plain_default_fixed",
+    "boosting": "Plain",
+    "ctr": "default",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 8.900644582987297,
+      "predict_s": {
+        "train_infer": 0.020634874992538244,
+        "val": 0.005883332982193679,
+        "test": 0.0070668329717591405
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "use_best_model": false
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Plain_ctr1_early",
+    "boosting": "Plain",
+    "ctr": "ctr1",
+    "stopping": "early",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 907,
+    "tree_count": 907,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 4.658613000006881,
+      "predict_s": {
+        "train_infer": 0.03304620803100988,
+        "val": 0.005836665979586542,
+        "test": 0.006663916981779039
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Plain_ctr1_fixed",
+    "boosting": "Plain",
+    "ctr": "ctr1",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 4.7976024999516085,
+      "predict_s": {
+        "train_infer": 0.01842779101571068,
+        "val": 0.004842207999899983,
+        "test": 0.005437957996036857
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "use_best_model": false,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Ordered_default_early",
+    "boosting": "Ordered",
+    "ctr": "default",
+    "stopping": "early",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 525,
+    "tree_count": 525,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 7.735509416030254,
+      "predict_s": {
+        "train_infer": 0.017859083018265665,
+        "val": 0.005938499991316348,
+        "test": 0.007029458007309586
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Ordered_default_fixed",
+    "boosting": "Ordered",
+    "ctr": "default",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 14.069428290997166,
+      "predict_s": {
+        "train_infer": 0.019039959006477147,
+        "val": 0.005549208028241992,
+        "test": 0.006734624970704317
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "use_best_model": false
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Ordered_ctr1_early",
+    "boosting": "Ordered",
+    "ctr": "ctr1",
+    "stopping": "early",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 706,
+    "tree_count": 706,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 6.018273917026818,
+      "predict_s": {
+        "train_infer": 0.016951666970271617,
+        "val": 0.004455999995116144,
+        "test": 0.005689041980076581
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "catboost_Ordered_ctr1_fixed",
+    "boosting": "Ordered",
+    "ctr": "ctr1",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 7.925620041030925,
+      "predict_s": {
+        "train_infer": 0.01651304098777473,
+        "val": 0.004558084008749574,
+        "test": 0.005672457977198064
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "use_best_model": false,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 42,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "naive_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "naive_te",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.05215237505035475,
+      "encode_transform_s": {
+        "train_infer": 0.026449750002939254,
+        "val": 0.006944708002265543,
+        "test": 0.00932112499140203
+      },
+      "model_fit_s": 0.8435400000307709,
+      "predict_s": {
+        "train_infer": 0.03706862503895536,
+        "val": 0.012270750012248755,
+        "test": 0.01412608299870044
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "naive_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "naive_te",
+    "stopping": "valsel",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 8,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.057221499970182776,
+      "encode_transform_s": {
+        "train_infer": 0.027088584029115736,
+        "val": 0.007731290999799967,
+        "test": 0.009099707996938378
+      },
+      "model_fit_s": 2.772174959012773,
+      "predict_s": {
+        "train_infer": 0.0021072080126032233,
+        "val": 0.0008157079573720694,
+        "test": 0.00067754095653072
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "oof_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "oof_te",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.14865912502864376,
+      "encode_transform_s": {
+        "train_infer": 0.027747208019718528,
+        "val": 0.00810395902954042,
+        "test": 0.008610207994934171
+      },
+      "model_fit_s": 0.8171197079936974,
+      "predict_s": {
+        "train_infer": 0.032343874976504594,
+        "val": 0.012246750004123896,
+        "test": 0.012876374996267259
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "oof_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "oof_te",
+    "stopping": "valsel",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 207,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.14302541699726135,
+      "encode_transform_s": {
+        "train_infer": 0.028282916988246143,
+        "val": 0.00856712501263246,
+        "test": 0.009468666976317763
+      },
+      "model_fit_s": 2.809537665976677,
+      "predict_s": {
+        "train_infer": 0.04830295901047066,
+        "val": 0.015919541008770466,
+        "test": 0.019074417010415345
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "ordered_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "ordered_te",
+    "stopping": "fixed",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.06462833302794024,
+      "encode_transform_s": {
+        "train_infer": 0.027763124962802976,
+        "val": 0.008065792033448815,
+        "test": 0.00932408298831433
+      },
+      "model_fit_s": 0.8311857500229962,
+      "predict_s": {
+        "train_infer": 0.029430042020976543,
+        "val": 0.011914708011317998,
+        "test": 0.013785457995254546
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 42,
+    "method": "ordered_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "ordered_te",
+    "stopping": "valsel",
+    "y_train_sha": "d3893d93caef6314",
+    "y_val_sha": "146987c60c6d0f16",
+    "n_iter": 110,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.06451933400239795,
+      "encode_transform_s": {
+        "train_infer": 0.02726979198632762,
+        "val": 0.007542791950982064,
+        "test": 0.008833749976474792
+      },
+      "model_fit_s": 2.7058205420034938,
+      "predict_s": {
+        "train_infer": 0.022831249982118607,
+        "val": 0.007761582965031266,
+        "test": 0.017000957974232733
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Plain_default_early",
+    "boosting": "Plain",
+    "ctr": "default",
+    "stopping": "early",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 340,
+    "tree_count": 340,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 3.3835492500220425,
+      "predict_s": {
+        "train_infer": 0.017865999951027334,
+        "val": 0.0050554589834064245,
+        "test": 0.006159667042084038
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Plain_default_fixed",
+    "boosting": "Plain",
+    "ctr": "default",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 8.8180670409929,
+      "predict_s": {
+        "train_infer": 0.021182625030633062,
+        "val": 0.0060117910034023225,
+        "test": 0.0071621250244788826
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "use_best_model": false
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Plain_ctr1_early",
+    "boosting": "Plain",
+    "ctr": "ctr1",
+    "stopping": "early",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 432,
+    "tree_count": 432,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 2.254414374998305,
+      "predict_s": {
+        "train_infer": 0.015188875026069582,
+        "val": 0.004077583027537912,
+        "test": 0.004946750006638467
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Plain_ctr1_fixed",
+    "boosting": "Plain",
+    "ctr": "ctr1",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 4.699158291041385,
+      "predict_s": {
+        "train_infer": 0.016933292034082115,
+        "val": 0.004678791970945895,
+        "test": 0.005684959003701806
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "use_best_model": false,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Ordered_default_early",
+    "boosting": "Ordered",
+    "ctr": "default",
+    "stopping": "early",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 699,
+    "tree_count": 699,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 10.400809249957092,
+      "predict_s": {
+        "train_infer": 0.0184325419832021,
+        "val": 0.005514124990440905,
+        "test": 0.006379584025125951
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Ordered_default_fixed",
+    "boosting": "Ordered",
+    "ctr": "default",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 14.184035665995907,
+      "predict_s": {
+        "train_infer": 0.02290612499928102,
+        "val": 0.005926832964178175,
+        "test": 0.00689470797078684
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "use_best_model": false
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Ordered_ctr1_early",
+    "boosting": "Ordered",
+    "ctr": "ctr1",
+    "stopping": "early",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 498,
+    "tree_count": 498,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 4.3452010420151055,
+      "predict_s": {
+        "train_infer": 0.015095125010702759,
+        "val": 0.00415691698435694,
+        "test": 0.005606750026345253
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "catboost_Ordered_ctr1_fixed",
+    "boosting": "Ordered",
+    "ctr": "ctr1",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 8.13963262498146,
+      "predict_s": {
+        "train_infer": 0.01700583304045722,
+        "val": 0.00467225001193583,
+        "test": 0.00552125001559034
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "use_best_model": false,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 43,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "naive_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "naive_te",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.0524988750112243,
+      "encode_transform_s": {
+        "train_infer": 0.02807458402821794,
+        "val": 0.008968000009190291,
+        "test": 0.01066958298906684
+      },
+      "model_fit_s": 0.8401572500006296,
+      "predict_s": {
+        "train_infer": 0.07507979200454429,
+        "val": 0.021491541003342718,
+        "test": 0.02484879200346768
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "naive_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "naive_te",
+    "stopping": "valsel",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 6,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.06122758402489126,
+      "encode_transform_s": {
+        "train_infer": 0.027716999989934266,
+        "val": 0.008566083968617022,
+        "test": 0.00860708300024271
+      },
+      "model_fit_s": 3.1839619589736685,
+      "predict_s": {
+        "train_infer": 0.0013249579933471978,
+        "val": 0.0007464999798685312,
+        "test": 0.0005242079496383667
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "oof_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "oof_te",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.1408909999881871,
+      "encode_transform_s": {
+        "train_infer": 0.029442000028211623,
+        "val": 0.007806125038769096,
+        "test": 0.009686250006780028
+      },
+      "model_fit_s": 1.298430458002258,
+      "predict_s": {
+        "train_infer": 0.09051250002812594,
+        "val": 0.010997708013746887,
+        "test": 0.012874625041149557
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "oof_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "oof_te",
+    "stopping": "valsel",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 232,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.144977290998213,
+      "encode_transform_s": {
+        "train_infer": 0.027623542002402246,
+        "val": 0.007952625048346817,
+        "test": 0.009328833024483174
+      },
+      "model_fit_s": 2.8866809580358677,
+      "predict_s": {
+        "train_infer": 0.053518083004746586,
+        "val": 0.014773500035516918,
+        "test": 0.020600707968696952
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "ordered_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "ordered_te",
+    "stopping": "fixed",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.06495479203294963,
+      "encode_transform_s": {
+        "train_infer": 0.032430166960693896,
+        "val": 0.008470500004477799,
+        "test": 0.012532749969977885
+      },
+      "model_fit_s": 1.1030277499812655,
+      "predict_s": {
+        "train_infer": 0.033610249985940754,
+        "val": 0.010542707983404398,
+        "test": 0.01176175003638491
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 43,
+    "method": "ordered_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "ordered_te",
+    "stopping": "valsel",
+    "y_train_sha": "adccba1b5c17de14",
+    "y_val_sha": "e70dfd6a719d7fb2",
+    "n_iter": 176,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.06519225001102313,
+      "encode_transform_s": {
+        "train_infer": 0.028421292023267597,
+        "val": 0.007985500036738813,
+        "test": 0.009298582968767732
+      },
+      "model_fit_s": 2.7161275419639423,
+      "predict_s": {
+        "train_infer": 0.03761029097950086,
+        "val": 0.012284666008781642,
+        "test": 0.014914833009243011
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Plain_default_early",
+    "boosting": "Plain",
+    "ctr": "default",
+    "stopping": "early",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 568,
+    "tree_count": 568,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 6.04204812500393,
+      "predict_s": {
+        "train_infer": 0.02286399999866262,
+        "val": 0.0053617500234395266,
+        "test": 0.006351458025164902
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Plain_default_fixed",
+    "boosting": "Plain",
+    "ctr": "default",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 9.240121332986746,
+      "predict_s": {
+        "train_infer": 0.02183320902986452,
+        "val": 0.006137625023256987,
+        "test": 0.006922999978996813
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "use_best_model": false
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Plain_ctr1_early",
+    "boosting": "Plain",
+    "ctr": "ctr1",
+    "stopping": "early",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 591,
+    "tree_count": 591,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 3.1434575840248726,
+      "predict_s": {
+        "train_infer": 0.015885833010543138,
+        "val": 0.004253667022567242,
+        "test": 0.005162291985470802
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Plain_ctr1_fixed",
+    "boosting": "Plain",
+    "ctr": "ctr1",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 5.2190070420037955,
+      "predict_s": {
+        "train_infer": 0.020883874967694283,
+        "val": 0.006173333968035877,
+        "test": 0.006202624994330108
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Plain",
+      "thread_count": 4,
+      "use_best_model": false,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Plain",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Ordered_default_early",
+    "boosting": "Ordered",
+    "ctr": "default",
+    "stopping": "early",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 288,
+    "tree_count": 288,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 4.7875516670173965,
+      "predict_s": {
+        "train_infer": 0.019791207974776626,
+        "val": 0.004970207985024899,
+        "test": 0.005795000004582107
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Ordered_default_fixed",
+    "boosting": "Ordered",
+    "ctr": "default",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 15.126887833990622,
+      "predict_s": {
+        "train_infer": 0.022844749968498945,
+        "val": 0.006279000022914261,
+        "test": 0.007033166999462992
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "use_best_model": false
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 4,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Ordered_ctr1_early",
+    "boosting": "Ordered",
+    "ctr": "ctr1",
+    "stopping": "early",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 430,
+    "tree_count": 430,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 4.014459416968748,
+      "predict_s": {
+        "train_infer": 0.017623124993406236,
+        "val": 0.004611458978615701,
+        "test": 0.005516041012015194
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "od_type": "Iter",
+      "od_wait": 50,
+      "use_best_model": true,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "od_pval": 0,
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "od_type": "Iter",
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": true,
+      "od_wait": 50,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "catboost_Ordered_ctr1_fixed",
+    "boosting": "Ordered",
+    "ctr": "ctr1",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 1000,
+    "tree_count": 1000,
+    "timing": {
+      "encode_fit_transform_s": null,
+      "encode_transform_s": null,
+      "model_fit_s": 8.093990500026848,
+      "predict_s": {
+        "train_infer": 0.01922112499596551,
+        "val": 0.004768165992572904,
+        "test": 0.005628167011309415
+      },
+      "note": "CatBoost categorical encoding happens inside fit/predict; included in model_fit_s / predict_s"
+    },
+    "params_requested": {
+      "iterations": 1000,
+      "learning_rate": 0.05,
+      "depth": 6,
+      "l2_leaf_reg": 3,
+      "boosting_type": "Ordered",
+      "thread_count": 4,
+      "use_best_model": false,
+      "max_ctr_complexity": 1
+    },
+    "model_params": {
+      "nan_mode": "Min",
+      "eval_metric": "Logloss",
+      "combinations_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "iterations": 1000,
+      "sampling_frequency": "PerTree",
+      "fold_permutation_block": 0,
+      "leaf_estimation_method": "Newton",
+      "random_score_type": "NormalWithModelSizeDecrease",
+      "counter_calc_method": "SkipTest",
+      "grow_policy": "SymmetricTree",
+      "penalties_coefficient": 1,
+      "boosting_type": "Ordered",
+      "model_shrink_mode": "Constant",
+      "feature_border_type": "GreedyLogSum",
+      "ctr_leaf_count_limit": 18446744073709551615,
+      "bayesian_matrix_reg": 0.10000000149011612,
+      "one_hot_max_size": 2,
+      "eval_fraction": 0,
+      "force_unit_auto_pair_weights": false,
+      "l2_leaf_reg": 3,
+      "random_strength": 1,
+      "rsm": 1,
+      "boost_from_average": false,
+      "max_ctr_complexity": 1,
+      "model_size_reg": 0.5,
+      "approx_on_full_history": false,
+      "simple_ctr": [
+        "Borders:CtrBorderCount=15:CtrBorderType=Uniform:TargetBorderCount=1:TargetBorderType=MinEntropy:Prior=0/1:Prior=0.5/1:Prior=1/1",
+        "Counter:CtrBorderCount=15:CtrBorderType=Uniform:Prior=0/1"
+      ],
+      "pool_metainfo_options": {
+        "tags": {}
+      },
+      "subsample": 0.800000011920929,
+      "use_best_model": false,
+      "class_names": [
+        0,
+        1
+      ],
+      "random_seed": 44,
+      "depth": 6,
+      "ctr_target_border_count": 1,
+      "posterior_sampling": false,
+      "has_time": false,
+      "store_all_simple_ctr": false,
+      "fold_len_multiplier": 2,
+      "border_count": 254,
+      "classes_count": 0,
+      "auto_class_weights": "None",
+      "sparse_features_conflict_fraction": 0,
+      "leaf_estimation_backtracking": "AnyImprovement",
+      "best_model_min_trees": 1,
+      "model_shrink_rate": 0,
+      "min_data_in_leaf": 1,
+      "loss_function": "Logloss",
+      "learning_rate": 0.05000000074505806,
+      "score_function": "Cosine",
+      "task_type": "CPU",
+      "leaf_estimation_iterations": 10,
+      "bootstrap_type": "MVS",
+      "max_leaves": 64,
+      "permutation_count": 4
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "naive_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "naive_te",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.05389279196970165,
+      "encode_transform_s": {
+        "train_infer": 0.030687791004311293,
+        "val": 0.008696625009179115,
+        "test": 0.010119625017978251
+      },
+      "model_fit_s": 0.9072474160348065,
+      "predict_s": {
+        "train_infer": 0.037229625042527914,
+        "val": 0.012241166026797146,
+        "test": 0.015339957957621664
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "naive_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "naive_te",
+    "stopping": "valsel",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 6,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.06754495797213167,
+      "encode_transform_s": {
+        "train_infer": 0.028852334013208747,
+        "val": 0.007765083049889654,
+        "test": 0.009548541973344982
+      },
+      "model_fit_s": 2.9544170000008307,
+      "predict_s": {
+        "train_infer": 0.0013097909977659583,
+        "val": 0.0004812089609913528,
+        "test": 0.0005288750398904085
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "oof_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "oof_te",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.14821191696682945,
+      "encode_transform_s": {
+        "train_infer": 0.03084908297751099,
+        "val": 0.008118624973576516,
+        "test": 0.010068624978885055
+      },
+      "model_fit_s": 0.8610452080029063,
+      "predict_s": {
+        "train_infer": 0.0294537500012666,
+        "val": 0.011288915993645787,
+        "test": 0.014746417000424117
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "oof_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "oof_te",
+    "stopping": "valsel",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 148,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.1495422919979319,
+      "encode_transform_s": {
+        "train_infer": 0.029232374974526465,
+        "val": 0.00815962499473244,
+        "test": 0.009651708009187132
+      },
+      "model_fit_s": 2.81491824996192,
+      "predict_s": {
+        "train_infer": 0.036858958017546684,
+        "val": 0.011544290988240391,
+        "test": 0.012144957960117608
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "ordered_te+hgb_fixed",
+    "family": "hgb",
+    "encoder": "ordered_te",
+    "stopping": "fixed",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 300,
+    "max_iter": 300,
+    "timing": {
+      "encode_fit_transform_s": 0.06746741704409942,
+      "encode_transform_s": {
+        "train_infer": 0.02987279201624915,
+        "val": 0.00824129197280854,
+        "test": 0.009542874991893768
+      },
+      "model_fit_s": 0.9216886249487288,
+      "predict_s": {
+        "train_infer": 0.03166566701838747,
+        "val": 0.028254291974008083,
+        "test": 0.01549916696967557
+      }
+    },
+    "hgb_params": {
+      "max_iter": 300,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  },
+  {
+    "dataset": "amazon",
+    "point": "amazon",
+    "seed": 44,
+    "method": "ordered_te+hgb_valsel",
+    "family": "hgb",
+    "encoder": "ordered_te",
+    "stopping": "valsel",
+    "y_train_sha": "1fac7d8280f53c2c",
+    "y_val_sha": "2245312f4c3f870e",
+    "n_iter": 97,
+    "max_iter": 1000,
+    "timing": {
+      "encode_fit_transform_s": 0.06782041600672528,
+      "encode_transform_s": {
+        "train_infer": 0.02979437494650483,
+        "val": 0.008223458018619567,
+        "test": 0.009369708015583456
+      },
+      "model_fit_s": 2.923032666032668,
+      "predict_s": {
+        "train_infer": 0.02238395798485726,
+        "val": 0.007550792011898011,
+        "test": 0.008283417031634599
+      }
+    },
+    "hgb_params": {
+      "max_iter": 1000,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 0.0,
+      "early_stopping": false
+    }
+  }
+]

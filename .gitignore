@@ -1,0 +1,27 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Raw datasets: both are fetched by the steps in README.md, not stored here.
+data/
+
+# Documents and notes: README.md is the only prose file in this repo.
+*.pdf
+*.md
+!README.md
+*.txt
+!requirements.txt
+!requirements.lock.txt
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
